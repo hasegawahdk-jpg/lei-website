@@ -27,3 +27,8 @@ LEI_HP.zip
 *.pdf
 *.xlsx
 *.docx
+
+# 振込API（別の非公開リポジトリ lei-payout-api で管理）
+# 本リポジトリは PUBLIC。口座番号・振込実績・携帯番号・銀行API接続申込の内容を
+# 含むため、絶対にここへコミットしない。
+payout-api/
