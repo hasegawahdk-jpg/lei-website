@@ -1,0 +1,77 @@
+import { NextResponse } from 'next/server';
+
+// お問い合わせフォームの送信先。Resend 経由で CONTACT_NOTIFY_TO にメール通知する
+// 必要な環境変数: RESEND_API_KEY / CONTACT_NOTIFY_TO / CONTACT_NOTIFY_FROM
+
+type ContactPayload = {
+  company?: string;
+  name?: string;
+  email?: string;
+  topic?: string;
+  message?: string;
+  // ボット対策のダミー欄。人には見えないので、値が入っていたら送信しない
+  website?: string;
+};
+
+const LIMITS = { company: 200, name: 100, email: 254, topic: 100, message: 5000 };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const clean = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.trim().slice(0, max) : '';
+
+export async function POST(req: Request) {
+  let body: ContactPayload;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: 'invalid_json' }, { status: 400 });
+  }
+
+  // ボットには成功したように見せて、何も送らない
+  if (body.website) return NextResponse.json({ ok: true });
+
+  const company = clean(body.company, LIMITS.company);
+  const name = clean(body.name, LIMITS.name);
+  const email = clean(body.email, LIMITS.email);
+  const topic = clean(body.topic, LIMITS.topic);
+  const message = clean(body.message, LIMITS.message);
+
+  if (!company || !name || !topic || !EMAIL_RE.test(email)) {
+    return NextResponse.json({ ok: false, error: 'invalid_fields' }, { status: 400 });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_NOTIFY_TO;
+  const from = process.env.CONTACT_NOTIFY_FROM;
+  if (!apiKey || !to || !from) {
+    console.error('[contact] RESEND_API_KEY / CONTACT_NOTIFY_TO / CONTACT_NOTIFY_FROM が未設定');
+    return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 500 });
+  }
+
+  const text = [
+    `種類: ${topic}`,
+    `会社名: ${company}`,
+    `お名前: ${name}`,
+    `メール: ${email}`,
+    `メッセージ: ${message || '（なし）'}`,
+    `受付: ${new Date().toISOString()}`,
+  ].join('\n');
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from,
+      to: to.split(',').map((s) => s.trim()).filter(Boolean),
+      reply_to: email,
+      subject: `【LEI】お問い合わせ：${topic}（${company}）`,
+      text,
+    }),
+  });
+
+  if (!res.ok) {
+    console.error('[contact] Resend error', res.status, await res.text().catch(() => ''));
+    return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 });
+  }
+  return NextResponse.json({ ok: true });
+}

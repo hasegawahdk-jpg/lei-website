@@ -404,6 +404,26 @@ export function About({ device, variant }: { device: Device; variant: Variant })
 export function Contact({ device, variant }: { device: Device; variant: Variant }) {
   const isSP = device === 'sp';
   const onDark = variant === 'B';
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
+  };
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: isSP ? '14px 16px' : '18px 20px',
@@ -477,24 +497,28 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
             border: onDark ? '1px solid rgba(255,255,255,0.08)' : `1px solid ${LEI.line}`,
             display: 'grid', gap: isSP ? 18 : 22,
             backdropFilter: onDark ? 'blur(20px)' : 'none',
-          }} onSubmit={(e) => e.preventDefault()}>
+          }} onSubmit={onSubmit}>
             <div>
+              {/* ボット対策のダミー欄（人には見えない）。フォームの行間を増やさないよう最初の欄の中に置く */}
+              <div aria-hidden="true" style={{ height: 0, overflow: 'hidden' }}>
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </div>
               <label style={lbl}>会社名 <span style={{ color: LEI.teal }}>*</span></label>
-              <input style={inputStyle} placeholder="株式会社LEI" />
+              <input name="company" required maxLength={200} style={inputStyle} placeholder="株式会社LEI" />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: isSP ? '1fr' : '1fr 1fr', gap: isSP ? 18 : 22 }}>
               <div>
                 <label style={lbl}>お名前 <span style={{ color: LEI.teal }}>*</span></label>
-                <input style={inputStyle} placeholder="山田 太郎" />
+                <input name="name" required maxLength={100} autoComplete="name" style={inputStyle} placeholder="山田 太郎" />
               </div>
               <div>
                 <label style={lbl}>メールアドレス <span style={{ color: LEI.teal }}>*</span></label>
-                <input style={inputStyle} placeholder="name@example.com" />
+                <input name="email" type="email" required maxLength={254} autoComplete="email" style={inputStyle} placeholder="name@example.com" />
               </div>
             </div>
             <div>
               <label style={lbl}>お問い合わせ内容 <span style={{ color: LEI.teal }}>*</span></label>
-              <select style={inputStyle} defaultValue="">
+              <select name="topic" required style={inputStyle} defaultValue="">
                 <option value="" disabled>内容を選択してください</option>
                 <option>CloudCut（クラウド・AIコスト最適化）について</option>
                 <option>Jirei-Press（導入事例制作）について</option>
@@ -507,28 +531,34 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
             </div>
             <div>
               <label style={lbl}>メッセージ</label>
-              <textarea style={{ ...inputStyle, minHeight: isSP ? 120 : 140, resize: 'vertical' }} />
+              <textarea name="message" maxLength={5000} style={{ ...inputStyle, minHeight: isSP ? 120 : 140, resize: 'vertical' }} />
             </div>
-            <button type="submit" style={{
+            <button type="submit" disabled={status === 'sending'} style={{
               marginTop: 4,
               padding: isSP ? '16px 24px' : '20px 28px',
               borderRadius: 999, border: 'none',
               background: onDark ? LEI.teal : LEI.navy,
               color: onDark ? LEI.navyDeep : '#fff',
               fontSize: isSP ? 14 : 15, fontWeight: 700,
-              letterSpacing: '0.18em', cursor: 'pointer',
+              letterSpacing: '0.18em', cursor: status === 'sending' ? 'wait' : 'pointer',
+              opacity: status === 'sending' ? 0.6 : 1,
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               gap: 12, width: '100%',
               boxShadow: onDark ? `0 12px 32px ${LEI.teal}44` : 'none',
             }}>
-              送信する <IconArrow size={16} color={onDark ? LEI.navyDeep : '#fff'}/>
+              {status === 'sending' ? '送信中…' : '送信する'} <IconArrow size={16} color={onDark ? LEI.navyDeep : '#fff'}/>
             </button>
-            <p style={{
-              fontSize: 12,
-              color: onDark ? 'rgba(255,255,255,0.5)' : LEI.muted,
+            <p role="status" aria-live="polite" style={{
+              fontSize: status === 'idle' ? 12 : 14,
+              fontWeight: status === 'idle' ? 400 : 700,
+              color: status === 'sent' ? LEI.teal
+                : status === 'error' ? '#f87171'
+                : onDark ? 'rgba(255,255,255,0.5)' : LEI.muted,
               marginTop: 0, textAlign: 'center',
             }}>
-              送信後、担当者より2営業日以内にご返信いたします。
+              {status === 'sent' ? 'お問い合わせを受け付けました。担当者より2営業日以内にご返信いたします。'
+                : status === 'error' ? '送信できませんでした。お手数ですが info@lei-inc.jp まで直接ご連絡ください。'
+                : '送信後、担当者より2営業日以内にご返信いたします。'}
             </p>
           </form>
         </div>
