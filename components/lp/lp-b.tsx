@@ -3,7 +3,7 @@
 import React from 'react';
 import { LEI, SERVICES, HeroCircle, type Service } from './brand';
 import { Reveal, Typewriter, TypewriterList } from './reveal';
-import { LPNav, SectionLabel, ToolsMarquee, About, Contact, Footer, IconArrow, IconCheck, IconX } from './lp-shared';
+import { LPNav, SectionLabel, ToolsMarquee, About, Contact, Footer, IconArrow, IconCheck } from './lp-shared';
 import { NetworkBand } from './network-anim';
 import { useDevice, type Device } from './use-device';
 
@@ -148,6 +148,10 @@ function HeroB({ device }: { device: Device }) {
   );
 }
 
+// 外部リンクだけ別タブで開く
+const extAttrs = (href: string) =>
+  href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {};
+
 function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: number }) {
   const isSP = device === 'sp';
   const reversed = !isSP && idx % 2 === 1;
@@ -155,11 +159,11 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
 
   if (featured) {
     return (
+      <div style={{ marginBottom: isSP ? 56 : 96 }}>
       <article style={{
         position: 'relative', borderRadius: 28, overflow: 'hidden',
         background: `linear-gradient(135deg, #0e2647 0%, ${LEI.navyDeep} 100%)`,
         color: '#fff',
-        marginBottom: isSP ? 36 : 64,
         border: `1px solid rgba(63,200,192,0.2)`,
       }}>
         <div style={{
@@ -170,28 +174,29 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
           display: 'grid',
           gridTemplateColumns: isSP ? '1fr' : 'minmax(0,1fr) minmax(0,1.05fr)',
           position: 'relative',
+          direction: reversed ? 'rtl' : 'ltr',
         }}>
           <div style={{
             aspectRatio: isSP ? '16/10' : 'auto',
-            minHeight: isSP ? 'auto' : 540,
-            position: 'relative', overflow: 'hidden',
+            minHeight: isSP ? 'auto' : 460,
+            position: 'relative', overflow: 'hidden', direction: 'ltr',
           }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.img} alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}/>
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}/>
             <div style={{
               position: 'absolute', inset: 0,
-              background: `linear-gradient(${isSP ? '180deg' : '90deg'}, transparent 30%, ${LEI.navyDeep})`,
+              background: `linear-gradient(${isSP ? '180deg' : (reversed ? '270deg' : '90deg')}, transparent 30%, ${LEI.navyDeep})`,
             }}/>
           </div>
-          <div style={{ padding: isSP ? 24 : 56, alignSelf: 'center' }}>
+          <div style={{ padding: isSP ? 24 : 56, alignSelf: 'center', direction: 'ltr' }}>
             <Reveal style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 12, flexWrap: 'wrap' }}>
               <span className="lp-en" style={{ fontSize: isSP ? 40 : 48, fontWeight: 200, color: LEI.teal, lineHeight: 1 }}>{s.n}</span>
               <span className="lp-en" style={{
                 padding: '4px 10px', borderRadius: 99,
                 background: `${LEI.teal}22`, color: LEI.teal,
                 fontSize: isSP ? 9 : 10, fontWeight: 700, letterSpacing: '0.2em',
-              }}>FEATURED · {s.tag.toUpperCase()}</span>
+              }}>{s.tag.toUpperCase()}</span>
             </Reveal>
             <Reveal delay={120} as="h3" className="lp-jp" style={{
               fontSize: isSP ? 24 : 40, fontWeight: 800, lineHeight: 1.35, margin: 0,
@@ -199,67 +204,141 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
             <Typewriter
               as="p"
               text={s.body}
-              speed={20}
-              startDelay={700}
+              speed={14}
+              startDelay={450}
               cursor={LEI.teal}
               style={{ marginTop: 16, fontSize: isSP ? 14 : 16, lineHeight: 1.95,
                 color: 'rgba(255,255,255,0.78)', display: 'block' }}
             />
-            <TypewriterList
-              items={s.bullets}
-              speed={22}
-              gap={260}
-              startDelay={Math.max(900, s.body.length * 22 + 600)}
-              color={LEI.teal}
-              render={(typed, i) => (
-                <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start',
-                  fontSize: isSP ? 13 : 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)' }}>
-                  <span style={{ marginTop: 6 }}><IconCheck size={14} color={LEI.teal}/></span>
-                  {typed}
-                </li>
-              )}
-            />
-            {(s.cta || s.social) && (
-              <Reveal delay={400} style={{ marginTop: 28, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                {s.cta && (
-                  <a href={s.cta.href} target="_blank" rel="noreferrer" style={{
-                    padding: isSP ? '13px 20px' : '16px 28px', borderRadius: 999,
-                    background: LEI.teal, color: LEI.navyDeep,
-                    fontSize: isSP ? 12 : 13, fontWeight: 800, letterSpacing: '0.14em',
-                    display: 'inline-flex', alignItems: 'center', gap: 10,
-                    boxShadow: `0 8px 24px ${LEI.teal}55`,
-                  }}>
-                    {s.cta.label} <IconArrow size={14} color={LEI.navyDeep}/>
-                  </a>
+            {s.bullets.length > 0 && (
+              <TypewriterList
+                items={s.bullets}
+                speed={22}
+                gap={260}
+                startDelay={Math.max(900, s.body.length * 22 + 600)}
+                color={LEI.teal}
+                render={(typed, i) => (
+                  <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start',
+                    fontSize: isSP ? 13 : 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)' }}>
+                    <span style={{ marginTop: 6 }}><IconCheck size={14} color={LEI.teal}/></span>
+                    {typed}
+                  </li>
                 )}
-                {s.social && (
-                  <a href={s.social.x} target="_blank" rel="noreferrer" style={{
-                    padding: isSP ? '13px 16px' : '16px 22px', borderRadius: 999,
-                    border: `1px solid rgba(255,255,255,0.25)`, color: '#fff',
-                    fontSize: isSP ? 12 : 13, fontWeight: 600,
-                    display: 'inline-flex', alignItems: 'center', gap: 8,
-                  }}>
-                    <IconX size={13}/> {s.social.handle}
-                  </a>
-                )}
+              />
+            )}
+            {s.brand && (
+              <Reveal delay={300} style={{
+                marginTop: isSP ? 22 : 30, paddingTop: isSP ? 18 : 22,
+                borderTop: '1px solid rgba(255,255,255,0.12)',
+                display: 'flex', alignItems: 'center', gap: isSP ? 11 : 15, flexWrap: 'wrap',
+              }}>
+                <span className="lp-en" style={{
+                  fontSize: isSP ? 9 : 10, fontWeight: 700, letterSpacing: '0.2em', color: LEI.teal,
+                }}>POWERED BY</span>
+                <a href={s.brand.href} target="_blank" rel="noreferrer" aria-label={`${s.brand.name} のサイトへ`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, lineHeight: 0 }}>
+                  {s.brand.mark ? (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.brand.mark} alt="" aria-hidden="true"
+                        style={{ height: (isSP ? 16 : 20) * 1.4, width: 'auto' }}/>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.brand.logo} alt={s.brand.name}
+                        style={{ height: isSP ? 16 : 20, width: 'auto' }}/>
+                    </span>
+                  ) : s.brand.tight ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={s.brand.logo} alt={s.brand.name}
+                      style={{ height: isSP ? 26 : 32, width: 'auto' }}/>
+                  ) : (
+                    // 画像に余白があるため、Jirei-Press のロックアップと見た目の大きさが揃う高さにしている
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={s.brand.logo} alt={s.brand.name}
+                      style={{ height: isSP ? 40 : 52, width: 'auto', margin: isSP ? '-8px 0' : '-10px 0' }}/>
+                  )}
+                  <IconArrow size={14} color={LEI.teal}/>
+                </a>
               </Reveal>
             )}
-            {/* 提供ブランド：CloudCut ロゴ署名（一時非表示。復活時はコメントアウト解除）
-            <Reveal delay={520} style={{
-              marginTop: isSP ? 22 : 30, paddingTop: isSP ? 18 : 22,
-              borderTop: '1px solid rgba(255,255,255,0.12)',
-              display: 'flex', alignItems: 'center', gap: isSP ? 11 : 15,
-            }}>
-              <span className="lp-en" style={{
-                fontSize: isSP ? 9 : 10, fontWeight: 700, letterSpacing: '0.2em', color: LEI.teal,
-              }}>POWERED BY</span>
-              <img src="/images/logo/cloudcut-full-white.png" alt="CloudCut"
-                style={{ height: isSP ? 20 : 26, width: 'auto' }}/>
-            </Reveal>
-            */}
           </div>
         </div>
       </article>
+
+        {s.subs && (
+          <div style={{
+            display: 'grid', gridTemplateColumns: isSP ? '1fr' : 'repeat(2, minmax(0,1fr))',
+            gap: isSP ? 14 : 20, marginTop: isSP ? 16 : 24,
+          }}>
+            {s.subs.map((it, i) => {
+              const links = [
+                ...(it.href ? [{ label: 'VIEW DETAIL', href: it.href }] : []),
+                ...(it.links ?? []),
+              ];
+              // 左右のカードを少しずらして出す
+              const base = isSP ? 0 : i * 120;
+              return (
+                <div key={it.title} style={{
+                  display: 'flex', flexDirection: 'column',
+                  padding: isSP ? 20 : 28, borderRadius: 18,
+                  background: '#fff', border: `1px solid ${LEI.line}`,
+                  boxShadow: '0 1px 2px rgba(10,31,58,0.04)',
+                  color: LEI.ink,
+                }}>
+                  <Reveal delay={base} distance={12} style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span className="lp-en" style={{
+                      fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', color: LEI.tealDk, marginBottom: 8,
+                    }}>SERVICE {String.fromCharCode(65 + i)}</span>
+                    <span className="lp-jp" style={{ fontSize: isSP ? 16 : 19, fontWeight: 800, lineHeight: 1.4 }}>{it.title}</span>
+                  </Reveal>
+                  <Reveal delay={base + 140} distance={12}>
+                    <p style={{ marginTop: 10, fontSize: isSP ? 13 : 14, lineHeight: 1.85, color: LEI.body }}>{it.lead}</p>
+                  </Reveal>
+                  <ul style={{ marginTop: 12, display: 'grid', gap: 8, listStyle: 'none', padding: 0 }}>
+                    {it.points.map((pt, j) => (
+                      <Reveal as="li" key={pt} delay={base + 280 + j * 110} distance={10} style={{
+                        display: 'flex', gap: 10, alignItems: 'flex-start',
+                        fontSize: isSP ? 12 : 13, lineHeight: 1.7, color: LEI.body }}>
+                        <span style={{ marginTop: 4 }}><IconCheck size={13} color={LEI.teal}/></span>
+                        {pt}
+                      </Reveal>
+                    ))}
+                  </ul>
+                  {it.logos && (
+                    <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      {it.logos.map((lg, j) => (
+                        <Reveal key={lg.name} delay={base + 280 + it.points.length * 110 + j * 60} distance={8} style={{
+                          display: 'inline-flex', alignItems: 'center', gap: 7,
+                          padding: '6px 11px', borderRadius: 999,
+                          background: LEI.paper, border: `1px solid ${LEI.line}`,
+                          fontSize: isSP ? 11 : 12, fontWeight: 600, color: LEI.ink, lineHeight: 1,
+                        }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={lg.src} alt="" aria-hidden="true" style={{ height: 16, width: 'auto', maxWidth: 30 }}/>
+                          {lg.name}
+                        </Reveal>
+                      ))}
+                    </div>
+                  )}
+                  {links.length > 0 && (
+                    <div style={{ marginTop: 'auto', paddingTop: 18, display: 'flex', gap: isSP ? 16 : 24, flexWrap: 'wrap' }}>
+                      {links.map((l) => (
+                        <a key={l.href} href={l.href} {...extAttrs(l.href)} className={l.label === 'VIEW DETAIL' ? 'lp-en' : 'lp-jp'} style={{
+                          display: 'inline-flex', alignItems: 'center', gap: 8,
+                          fontSize: l.label === 'VIEW DETAIL' ? 11 : 13, fontWeight: 700,
+                          letterSpacing: l.label === 'VIEW DETAIL' ? '0.2em' : '0.04em',
+                          color: LEI.tealDk,
+                        }}>
+                          {l.label} <IconArrow size={12} color={LEI.tealDk}/>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     );
   }
 
@@ -311,6 +390,20 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
             </li>
           )}
         />
+        {s.cta && (
+          <Reveal delay={400} style={{ marginTop: 24 }}>
+            <a href={s.cta.href}
+              {...(s.cta.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+              style={{
+                padding: isSP ? '12px 18px' : '14px 24px', borderRadius: 999,
+                border: `1px solid ${LEI.line}`, color: LEI.navy,
+                fontSize: isSP ? 12 : 13, fontWeight: 700, letterSpacing: '0.08em',
+                display: 'inline-flex', alignItems: 'center', gap: 10,
+              }}>
+              {s.cta.label} <IconArrow size={14} color={LEI.teal}/>
+            </a>
+          </Reveal>
+        )}
       </div>
     </article>
   );

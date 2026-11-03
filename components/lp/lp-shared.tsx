@@ -268,7 +268,8 @@ export function About({ device, variant }: { device: Device; variant: Variant })
     ['社名', '株式会社LEI'],
     ['設立', '2022年'],
     ['住所', '東京都渋谷区神宮前六丁目23番4号'],
-    ['事業', 'クラウドコスト削減支援 / AIコンサルティング / WEBマーケティング支援 / IP創出支援'],
+    ['事業', 'クラウドコスト削減 / AIソリューション最適化 / 取材レス導入事例制作SaaS / AI実装支援 / 介護DX支援'],
+    ['自社サービス', 'CloudCut（クラウド・AIコスト最適化） / Jirei-Press（導入事例制作SaaS）'],
   ];
 
   return (
@@ -495,10 +496,12 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
               <label style={lbl}>お問い合わせ内容 <span style={{ color: LEI.teal }}>*</span></label>
               <select style={inputStyle} defaultValue="">
                 <option value="" disabled>内容を選択してください</option>
-                <option>クラウドコスト削減支援について</option>
+                <option>CloudCut（クラウド・AIコスト最適化）について</option>
+                <option>Jirei-Press（導入事例制作）について</option>
                 <option>AIコンサルティングについて</option>
                 <option>WEBマーケティング支援について</option>
-                <option>IP創出支援について</option>
+                <option>介護DX支援について</option>
+                {/* <option>IP創出支援について</option> */}
                 <option>その他</option>
               </select>
             </div>

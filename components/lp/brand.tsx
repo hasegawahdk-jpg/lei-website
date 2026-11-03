@@ -42,6 +42,15 @@ export const LEI_TOOLS: ReadonlyArray<[string, string]> = [
   ['Stitch','stitch.withgoogle.com'], ['shadcn','shadcn.com'], ['Supabase','supabase.com'],
 ];
 
+export type SubService = {
+  title: string;
+  lead: string;
+  points: string[];
+  href?: string;
+  links?: { label: string; href: string }[];
+  logos?: { name: string; src: string }[];
+};
+
 export type Service = {
   n: string;
   tag: string;
@@ -51,68 +60,163 @@ export type Service = {
   bullets: string[];
   cta?: { label: string; href: string };
   social?: { x: string; handle: string };
+  // mark があればマーク＋ロゴのロックアップ（マーク高さ＝ロゴ高さ×1.4、Jirei-Press の規定）
+  // tight: 画像に余白がないロゴ（そのままの高さで表示）
+  brand?: { name: string; href: string; logo: string; mark?: string; tight?: boolean };
+  subs?: SubService[];
   featured?: boolean;
 };
 
+const CC = 'https://cloudcut.lei-inc.jp';
+const JP = 'https://jirei-press.jp';
+const LG = '/images/logo/partners';
+const AWS = { name: 'AWS', src: `${LG}/aws.svg` };
+const GCP = { name: 'Google Cloud', src: `${LG}/googlecloud.svg` };
+const TENCENT = { name: 'Tencent Cloud', src: `${LG}/tencent-cloud-mark.png` };
+
+// 01〜03 は自社サービス（featured で大きく表示）。数値・条件は各サービスサイトの表記に合わせる
 export const SERVICES: Service[] = [
   {
     n: '01', tag: 'FinOps',
-    title: 'クラウドコスト削減支援',
+    title: 'クラウドコスト削減',
     img: LEI_IMG.cloud,
-    body: 'ダウンタイムなし・構成変更不要で、既存のクラウド環境を一切変えず、商流最適化により、AWSやGCPのコストを最大20％削減します。',
-    bullets: [
-      'AWS・GCPの最大20％のコスト削減',
-      '日本円・請求書対応によるCF改善',
-      'AIによるリソース最適化提案',
+    body: 'AWS・Google Cloud・Tencent Cloud の利用料を、商流の見直しと構成のチューニングで削減。中立的な立場で最適な手段を選び、契約・請求・サポートを一本化して日本語で提供します。',
+    bullets: [],
+    brand: { name: 'CloudCut', href: `${CC}/`, logo: '/images/logo/cloudcut-full-white.png' },
+    subs: [
+      {
+        title: 'リセラー最適化サービス',
+        lead: '自社の請求代行サービスでは国内最大20%の割引率を提供。自社提供が難しい場合も、中立な立場で最適な請求代行（リセラー）サービスをご提案します。',
+        points: [
+          'CloudCut請求代行：AWS / Google Cloud を国内最大20%の割引率で提供',
+          '提携リセラーのご紹介：中立的な立場で最適なリセラーをご紹介',
+        ],
+        logos: [AWS, GCP],
+        href: `${CC}/services/reseller`,
+        links: [{ label: '30秒AI診断', href: `${CC}/services/reseller#diagnostic` }],
+      },
+      {
+        title: '成果報酬型コスト削減サービス',
+        lead: 'AWS・Google Cloud の既存環境の構成をチューニングし、削減できた額からの成果報酬で。初期費用はかからず、平均20〜30%の削減を実現します。',
+        points: ['独自ナレッジにより恒常的な削減施策を行います', '完全成果報酬であり、貴社のナレッジにもなります'],
+        logos: [AWS, GCP, TENCENT],
+        href: `${CC}/services/cost-tuning`,
+      },
     ],
-    // TODO: CloudCut名称・ロゴを一時非表示中。復活時はコメントアウト解除
-    // cta: { label: 'サービスサイトを見る', href: 'https://cloudcut.lei-inc.jp/' },
-    // social: { x: 'https://x.com/cloudcut_', handle: '@cloudcut_' },
     featured: true,
   },
   {
-    n: '02', tag: 'AI Consulting',
-    title: 'AIコンサルティング',
+    n: '02', tag: 'AI Optimization',
+    title: 'AIソリューション最適化',
     img: LEI_IMG.ai,
-    body: '業務プロセスの自律化（Agentic AI）に向けた戦略策定から実装までを伴走。エグゼクティブ層が求めるガバナンスを担保しつつ、最新技術の導入を加速させます。',
-    bullets: [
-      'Agentic AI 導入戦略の策定',
-      '業務プロセスの自律化支援',
-      '10年以上の経営経験から課題抽出',
+    body: '生成AIのトークン費用から、会話型AIや会議を支えるリアルタイム通信まで。AIを組み込むサービスの「コスト」と「体験」を、領域ごとに選び抜いた手段で最適化します。',
+    bullets: [],
+    brand: { name: 'CloudCut', href: `${CC}/`, logo: '/images/logo/cloudcut-full-white.png' },
+    subs: [
+      {
+        title: 'AIトークン消費最適化',
+        lead: 'API の接続先を切り替え、処理に合ったモデルを使い分けることで、生成AIのトークン費用を抑えます。環境により現状の50〜80%のコスト削減を実現します。',
+        points: ['中国系の主要LLM6系統を一つのAPIで一括管理', '軽量モデルと高性能モデルを自動振り分け'],
+        logos: [
+          { name: 'Qwen', src: `${LG}/llm/qwen.svg` },
+          { name: 'DeepSeek', src: `${LG}/llm/deepseek.svg` },
+          { name: 'Kimi', src: `${LG}/llm/kimi.png` },
+          { name: 'MiniMax', src: `${LG}/llm/minimax.svg` },
+          { name: 'GLM', src: `${LG}/llm/zhipu.svg` },
+          { name: 'Hunyuan', src: `${LG}/llm/hunyuan.svg` },
+        ],
+        href: `${CC}/services/llm`,
+      },
+      {
+        title: 'リアルタイム音声・映像通信（RTC）',
+        lead: 'ライブ配信・会話型AI・会議・ゲーム内ボイスチャットなどを、SDK の組み込みで実現します。',
+        points: ['遅延0.3秒以下・200か国以上に対応', '複数地域へ低遅延・高品質でリアルタイム配信'],
+        logos: [
+          { name: 'Web', src: `${LG}/sdk/web.svg` },
+          { name: 'iOS', src: `${LG}/sdk/apple.svg` },
+          { name: 'Android', src: `${LG}/sdk/android.svg` },
+          { name: 'Flutter', src: `${LG}/sdk/flutter.svg` },
+          { name: 'React Native', src: `${LG}/sdk/react.svg` },
+          { name: 'Unity', src: `${LG}/sdk/unity.svg` },
+        ],
+        href: `${CC}/services/rtc`,
+        links: [{ label: 'デモを見る', href: `${CC}/services/rtc#demo` }],
+      },
     ],
+    featured: true,
   },
   {
-    n: '03', tag: 'Web Marketing',
-    title: 'WEBマーケティング支援',
+    n: '03', tag: 'Case Study SaaS · β',
+    title: '取材レス導入事例制作SaaS',
     img: LEI_IMG.web,
-    body: '最新の生成AIと業務最適化を掛け合わせ、最小限のパワーで最大限のパフォーマンスを発揮。顧客体験を最大化するマーケティング戦略を実行します。',
-    bullets: [
-      'AI活用を軸とした集客設計',
-      'SNS等での自動投稿や素材生成支援',
-      'Output・Input を最新技術で効率化',
+    body: 'お客様はアンケートに箇条書きで答えるだけ。AIが質問設計から記事の下書きまでを行い、ご本人の承認を経て、貴社ドメインの事例ページに公開します。',
+    bullets: [],
+    brand: {
+      name: 'Jirei-Press',
+      href: `${JP}/`,
+      logo: '/images/logo/jirei-press-wordmark-white.png',
+      mark: '/images/logo/jirei-press-mark-white.svg',
+    },
+    subs: [
+      {
+        title: '導入事例制作SaaS',
+        lead: 'AIが記事を作成し、承認の記録とともに公開。公開後の問い合わせやAI検索での引用も定点で確認できます。',
+        points: ['最短2日、一気通貫で記事公開まで可能', '誰が・いつ承認したかを記事の下に表示'],
+        href: `${JP}/`,
+      },
+      {
+        title: '導入事例づくりマッチング β',
+        lead: '事例掲載を頼める顧客がいない会社向けに、事例づくりの協力企業を社名を伏せて探せます。',
+        points: ['β期間中の掲載料・マッチング手数料は0円', '承諾するまで社名は開示されません'],
+        href: `${JP}/matching/`,
+        links: [{ label: 'マッチングに参加する', href: `${JP}/matching/apply/` }],
+      },
     ],
+    featured: true,
   },
   {
-    n: '04', tag: 'IP Creation',
-    title: 'IP創出支援',
+    n: '04', tag: 'AI Consulting / Web Marketing',
+    title: 'AI実装支援',
     img: LEI_IMG.ip,
-    body: 'AIアルゴリズムを駆使し、新たな知的財産を創出。ニーズに合わせたキャラクター設計から具現化まで、デジタル資産の価値を最大化する戦略を提供します。',
-    bullets: [
-      '生成AIを駆使したキャラクター設計',
-      '様々な手法を駆使したIP露出支援',
-      '中国提携工場と連携した商品化支援',
+    body: '業務プロセスの自律化（Agentic AI）に向けた戦略策定から、生成AIを軸にした集客・マーケティングの実行までを伴走。最先端のAIを自ら事業に実装してきた知見で、最小限のパワーで最大限の成果につなげます。',
+    bullets: [],
+    subs: [
+      {
+        title: 'AIコンサルティング',
+        lead: '戦略策定から実装までを伴走。エグゼクティブ層が求めるガバナンスを担保しつつ、最新技術の導入を加速させます。',
+        points: ['Agentic AI 導入戦略の策定', '業務プロセスの自律化支援', '10年以上の経営経験から課題抽出'],
+      },
+      {
+        title: 'WEBマーケティング支援',
+        lead: '生成AIと業務最適化を掛け合わせ、顧客体験を最大化するマーケティング戦略を実行します。',
+        points: ['AI活用を軸とした集客設計', 'SNS等での自動投稿や素材生成支援', 'Output・Input を最新技術で効率化'],
+      },
     ],
+    featured: true,
   },
-  // TODO: 介護DX / 遠隔支援サービスを一時非表示中。復活時はコメントアウト解除
+  {
+    n: '05', tag: 'Care DX',
+    title: '介護DX支援',
+    img: LEI_IMG.care,
+    body: '介護現場における課題を、人間版ドラレコとして、世界初の遠隔ウェアラブルカメラ支援サービスとして、現場スタッフと管理者をリアルタイムで繋ぎ、迅速かつ的確な指導を可能にします。',
+    bullets: [
+      '超軽量＋骨伝導でストレスフリー',
+      '現場の音声と映像が管理側へ',
+      'クラウドに録音録画を常時保存',
+    ],
+    brand: { name: 'CARE CAME', href: 'https://carecame.com/', logo: '/images/logo/carecame-white.svg', tight: true },
+    featured: true,
+  },
+  // TODO: IP創出支援を一時非表示中。復活時はコメントアウト解除（画像 LEI_IMG.ip は現在 04 で使用）
   // {
-  //   n: '05', tag: 'Care DX',
-  //   title: '介護DX / 遠隔支援サービス',
-  //   img: LEI_IMG.care,
-  //   body: '介護現場における課題を、人間版ドラレコとして、世界初の遠隔ウェアラブルカメラ支援サービスとして、現場スタッフと管理者をリアルタイムで繋ぎ、迅速かつ的確な指導を可能にします。',
+  //   n: '06', tag: 'IP Creation',
+  //   title: 'IP創出支援',
+  //   img: LEI_IMG.ip,
+  //   body: 'AIアルゴリズムを駆使し、新たな知的財産を創出。ニーズに合わせたキャラクター設計から具現化まで、デジタル資産の価値を最大化する戦略を提供します。',
   //   bullets: [
-  //     '超軽量＋骨伝導でストレスフリー',
-  //     '現場の音声と映像が管理側へ',
-  //     'クラウドに録音録画を常時保存',
+  //     '生成AIを駆使したキャラクター設計',
+  //     '様々な手法を駆使したIP露出支援',
+  //     '中国提携工場と連携した商品化支援',
   //   ],
   // },
 ];

@@ -117,6 +117,10 @@ export function Typewriter({
           }}
         />
       )}
+      {/* 残りの文字を透明で置き、打ち込み中に高さが伸びて下の要素が動かないようにする */}
+      {!done && (
+        <span aria-hidden style={{ whiteSpace: 'pre-wrap', visibility: 'hidden' }}>{text.slice(out.length)}</span>
+      )}
     </Tag>
   );
 }
