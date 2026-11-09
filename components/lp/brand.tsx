@@ -175,7 +175,7 @@ export const SERVICES: Service[] = [
     featured: true,
   },
   {
-    n: '04', tag: 'AI Consulting / Web Marketing',
+    n: '04', tag: 'AI Implementation',
     title: 'AI実装支援',
     img: LEI_IMG.ip,
     body: '業務プロセスの自律化（Agentic AI）に向けた戦略策定から、生成AIを軸にした集客・マーケティングの実行までを伴走。最先端のAIを自ら事業に実装してきた知見で、最小限のパワーで最大限の成果につなげます。',

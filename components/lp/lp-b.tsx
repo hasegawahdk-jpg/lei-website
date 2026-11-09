@@ -3,6 +3,8 @@
 import React from 'react';
 import { LEI, SERVICES, HeroCircle, type Service } from './brand';
 import { Reveal, Typewriter, TypewriterList } from './reveal';
+import { XFeed } from './x-feed';
+import type { XColumn } from '@/lib/x-posts';
 import { LPNav, SectionLabel, ToolsMarquee, About, Contact, Footer, IconArrow, IconCheck } from './lp-shared';
 import { NetworkBand } from './network-anim';
 import { useDevice, type Device } from './use-device';
@@ -148,6 +150,9 @@ function HeroB({ device }: { device: Device }) {
   );
 }
 
+// 英字だけ大文字にする（toUpperCase だと β が Β に変わるため）
+const upperAscii = (t: string) => t.replace(/[a-z]+/g, (m) => m.toUpperCase());
+
 // 外部リンクだけ別タブで開く
 const extAttrs = (href: string) =>
   href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {};
@@ -196,7 +201,7 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
                 padding: '4px 10px', borderRadius: 99,
                 background: `${LEI.teal}22`, color: LEI.teal,
                 fontSize: isSP ? 9 : 10, fontWeight: 700, letterSpacing: '0.2em',
-              }}>{s.tag.toUpperCase()}</span>
+              }}>{upperAscii(s.tag)}</span>
             </Reveal>
             <Reveal delay={120} as="h3" className="lp-jp" style={{
               fontSize: isSP ? 24 : 40, fontWeight: 800, lineHeight: 1.35, margin: 0,
@@ -362,7 +367,7 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
           <span className="lp-en" style={{ fontSize: isSP ? 36 : 40, fontWeight: 200, color: LEI.teal, lineHeight: 1 }}>{s.n}</span>
           <span className="lp-en" style={{
             fontSize: isSP ? 10 : 11, fontWeight: 700, letterSpacing: '0.26em', color: LEI.muted,
-          }}>{s.tag.toUpperCase()}</span>
+          }}>{upperAscii(s.tag)}</span>
         </Reveal>
         <Reveal delay={120} as="h3" className="lp-jp"
           style={{ fontSize: isSP ? 22 : 32, fontWeight: 800, lineHeight: 1.4, margin: 0 }}>
@@ -433,13 +438,14 @@ function ServiceB({ device }: { device: Device }) {
   );
 }
 
-export default function LPVariantB() {
+export default function LPVariantB({ xColumns = [] }: { xColumns?: XColumn[] }) {
   const device = useDevice();
   return (
     <div className="lp-root">
       <LPNav device={device} variant="B" tone="dark"/>
       <HeroB device={device}/>
       <ServiceB device={device}/>
+      <XFeed device={device} columns={xColumns}/>
       <NetworkBand device={device}/>
       <ToolsMarquee device={device} variant="B"/>
       <About device={device} variant="B"/>

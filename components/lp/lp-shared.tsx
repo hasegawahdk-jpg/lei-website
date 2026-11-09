@@ -279,7 +279,7 @@ export function About({ device, variant }: { device: Device; variant: Variant })
       color: LEI.ink, position: 'relative', overflow: 'hidden',
     }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: isSP ? '0 20px' : '0 56px', position: 'relative' }}>
-        <Reveal><SectionLabel index="02" label="ABOUT" /></Reveal>
+        <Reveal><SectionLabel index="03" label="ABOUT" /></Reveal>
         <Reveal as="h2" delay={120} className="lp-jp" style={{
           marginTop: isSP ? 18 : 28, marginBottom: isSP ? 40 : 64,
           fontSize: isSP ? 26 : 'clamp(32px, 3.8vw, 44px)',
@@ -321,7 +321,7 @@ export function About({ device, variant }: { device: Device; variant: Variant })
             <Reveal as="p" className="lp-en" style={{
               fontSize: 12, fontWeight: 700, letterSpacing: '0.32em',
               color: LEI.teal, margin: '0 0 22px',
-            }}>VISION</Reveal>
+            }}>WHY NOW</Reveal>
             <Reveal as="h3" delay={120} className="lp-jp" style={{
               fontSize: isSP ? 18 : 'clamp(22px, 2.4vw, 30px)',
               fontWeight: 700, lineHeight: 1.7, letterSpacing: '0.02em',
@@ -463,7 +463,7 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
       </div>
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: isSP ? '0 20px' : '0 56px', position: 'relative' }}>
-        <Reveal><SectionLabel index="03" label="CONTACT" dark={onDark} /></Reveal>
+        <Reveal><SectionLabel index="04" label="CONTACT" dark={onDark} /></Reveal>
         <Reveal as="h2" delay={120} className="lp-jp" style={{
           marginTop: isSP ? 18 : 28, marginBottom: isSP ? 16 : 24,
           fontSize: isSP ? 26 : 'clamp(32px, 3.8vw, 44px)',
@@ -588,7 +588,7 @@ export function Footer({ device }: { device: Device }) {
           color: LEI.muted,
           letterSpacing: '0.16em', fontWeight: 500,
         }}>
-          © 2025 LEI, inc. All Rights Reserved.
+          © {new Date().getFullYear()} LEI, Inc. All Rights Reserved.
         </p>
       </div>
     </footer>

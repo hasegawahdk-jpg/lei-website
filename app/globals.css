@@ -16,6 +16,10 @@ body {
 /* 横スクロール防止のセーフティ */
 .lp-root, .lp-root section { max-width: 100%; }
 
+/* スマホでは、スマホ用の表示に切り替わるまで本文を隠す（use-device.ts が data-lp-ready を付ける）。
+   JS が動かない場合でも 2.5 秒後には表示する */
+html[data-sp]:not([data-lp-ready]) .lp-root { opacity: 0; animation: lei-fade 0s linear 2.5s forwards; }
+
 /* Keyframes */
 @keyframes lei-spin     { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
 @keyframes lei-spin-rev { from { transform: rotate(0deg);} to { transform: rotate(-360deg);} }

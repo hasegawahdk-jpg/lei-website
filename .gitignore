@@ -36,3 +36,8 @@ payout-api/
 # 銀行から受領した審査資料（ヒアリングシート・AMLチェックリスト・提案書）
 # 同上の理由でコミットしない。
 銀行API連携/
+
+# 環境変数ファイル（値は Vercel の Environment Variables で管理する）
+.env*
+!.env.example
+.vercel
