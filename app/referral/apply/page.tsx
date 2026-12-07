@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/referral/apply' },
   robots: { index: false, follow: false },
+  openGraph: { type: 'website', url: '/referral/apply', siteName: '株式会社LEI', locale: 'ja_JP', title: TITLE, description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
 export default function ReferralApplyPage() {
