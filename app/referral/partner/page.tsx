@@ -42,12 +42,12 @@ export default function ReferralPartnerPage() {
               <p className="rf-ey">経営層とつながる紹介パートナーの方へ</p>
               <h1>
                 <span className="pre"><em>経営層とのつながり</em>を、<wbr />法人向けサービスの紹介に。</span>
-                <span className="main"><b>成約したとき</b>から紹介料。</span>
+                <span className="main fit"><b>成約したとき</b>から紹介料。</span>
               </h1>
               <p className="rf-lead">役目は引き合わせまで。提案・見積・契約は、掲載企業が行います。</p>
               <p className="rf-offer">
                 <Icon name="chk" />
-                <span>契約が続く間、<b>紹介料が毎月続く案件</b>もあります</span>
+                <span><i className="ib">契約が続く間、</i><i className="ib"><b>紹介料が毎月続く案件</b>もあります</i></span>
               </p>
               <p className="rf-won"><Icon name="users" /><span><a href="https://cloudcut.lei-inc.jp/partner" target="_blank" rel="noopener noreferrer">CloudCut の紹介パートナー</a>など、<b>すでに<i className="txt">数十名</i>が事前登録済み</b></span></p>
               <p className="rf-cta">
@@ -78,7 +78,7 @@ export default function ReferralPartnerPage() {
                   <span style={{ height: '94%' }}><b>216万円</b><small>3年</small></span>
                   <em>↗</em>
                 </div>
-                <p className="d num">例：月30万円 × 20% ＝ <b>毎月6万円</b>（「契約中ずっと」の案件）</p>
+                <p className="d num">例：月30万円 × 20% ＝ <b>毎月6万円</b><i className="ib">（「契約中ずっと」の案件）</i></p>
               </div>
               <p className="rf-shot-n">金額は説明用の見本で、収入の保証ではありません。</p>
             </div>

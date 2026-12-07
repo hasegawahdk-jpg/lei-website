@@ -410,7 +410,8 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
     e.preventDefault();
     if (status === 'sending') return;
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const { lp_check, ...rest } = Object.fromEntries(new FormData(form).entries());
+    const data = { ...rest, website: lp_check };
     setStatus('sending');
     try {
       const res = await fetch('/api/contact', {
@@ -501,8 +502,10 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
           }} onSubmit={onSubmit}>
             <div>
               {/* ボット対策のダミー欄（人には見えない）。フォームの行間を増やさないよう最初の欄の中に置く */}
-              <div aria-hidden="true" style={{ height: 0, overflow: 'hidden' }}>
-                <input name="website" tabIndex={-1} autoComplete="off" />
+              {/* 欄の名前を website にすると、ブラウザやパスワード管理の自動入力が URL を入れてしまい、本物の送信が黙って捨てられる。
+                  自動入力が拾わない名前にして、送るときに website に入れ直す（2026-12-07） */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }}>
+                <input name="lp_check" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" />
               </div>
               <label style={lbl}>会社名 <span style={{ color: LEI.teal }}>*</span></label>
               <input name="company" required maxLength={200} style={inputStyle} placeholder="株式会社LEI" />

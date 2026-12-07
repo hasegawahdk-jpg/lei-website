@@ -63,7 +63,7 @@ export default function ReferralForm({ kind }: { kind: Kind }) {
           email: d.email,
           topic: t.topic,
           message,
-          website: d.website,
+          website: d.rf_check,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -76,9 +76,10 @@ export default function ReferralForm({ kind }: { kind: Kind }) {
 
   return (
     <form className="rf-form" onSubmit={onSubmit}>
-      {/* ボット対策のダミー欄（人には見えない） */}
+      {/* ボット対策のダミー欄（人には見えない）。欄の名前を website にすると、ブラウザやパスワード管理の自動入力が
+          URL を入れてしまい、本物の送信が黙って捨てられる。自動入力が拾わない名前にして、API へは website として渡す */}
       <div className="hp" aria-hidden="true">
-        <input name="website" tabIndex={-1} autoComplete="off" />
+        <input name="rf_check" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" />
       </div>
 
       {kind === 'company' ? (

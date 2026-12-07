@@ -210,7 +210,7 @@ export default function ReferralPage() {
                   <em>商談</em>
                   <span className="me"><Icon name="bld" /><small>貴社</small></span>
                 </div>
-                <p className="d">知人からの紹介なので、決裁できる相手と最初から話せます</p>
+                <p className="d">知人の紹介だから、最初から決裁者と話せます</p>
               </div>
               <div className="m m2">
                 <p className="no"><i>メリット2</i>費用は</p>
@@ -222,7 +222,7 @@ export default function ReferralPage() {
                   <li><small>提案</small><b>0円</b></li>
                   <li className="go"><small>成約</small><b>紹介料</b></li>
                 </ol>
-                <p className="d">商談だけでは 0円。先行募集中のご応募は、<b>毎月の掲載料金も当面無料</b></p>
+                <p className="d">商談だけでは 0円。いまなら<b>掲載料金も当面無料</b></p>
               </div>
             </div>
           </div>
