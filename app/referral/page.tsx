@@ -81,6 +81,7 @@ type Sample = {
   pts: { icon: keyof typeof ICONS; a: string; b: string }[];
   type: string;
   anon?: boolean; // 社名非公開で載せる見本
+  logo?: { mark: 'a' | 'c'; name: string }; // 架空のロゴ（実在の会社ではない）
   once?: boolean;
   base: string;
   rate: string;
@@ -92,6 +93,7 @@ type Sample = {
 const SAMPLES: Sample[] = [
   {
     co: 'A社',
+    logo: { mark: 'a', name: 'SampleDesk' },
     who: '審査を通った全員',
     title: '問い合わせの一次対応を、AIで自動化する',
     tags: ['問い合わせ対応AI', '通販', 'サービス業'],
@@ -132,6 +134,7 @@ const SAMPLES: Sample[] = [
   },
   {
     co: 'C社',
+    logo: { mark: 'c', name: 'SampleHire' },
     who: '掲載企業が選んだ方',
     title: '求人の応募から面接までを、1つの画面で管理する',
     tags: ['採用管理クラウド', '中小企業', '業種を問わず'],
@@ -158,7 +161,20 @@ function SampleCard({ s }: { s: Sample }) {
         {s.anon ? (
           <span className="rf-sc-logo anon"><Icon name="shield" />社名非公開</span>
         ) : (
-          <span className="rf-sc-logo">{s.co}<small>ロゴ</small></span>
+          s.logo ? (
+            <span className={`rf-sc-logo dm ${s.logo.mark}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {s.logo.mark === 'a' ? (
+                  <><rect x="2" y="3" width="20" height="15" rx="5" /><path d="M8 18v4l5-4" /><circle cx="8.500" cy="10.500" r="1.400" className="w" /><circle cx="12" cy="10.500" r="1.400" className="w" /><circle cx="15.500" cy="10.500" r="1.400" className="w" /></>
+                ) : (
+                  <><circle cx="12" cy="12" r="10" /><circle cx="12" cy="9.500" r="3.200" className="w" /><path d="M5.800 18.500a6.500 6.500 0 0 1 12.400 0" className="w" /></>
+                )}
+              </svg>
+              {s.logo.name}
+            </span>
+          ) : (
+            <span className="rf-sc-logo">{s.co}<small>ロゴ</small></span>
+          )
         )}
         <span className="rf-sc-who"><small><Icon name="doc" />応募できる人</small>{s.who}</span>
       </div>
@@ -222,6 +238,7 @@ export default function ReferralPage() {
                 <Icon name="chk" />
                 <span>先行募集中にご応募の企業は、<b>毎月の掲載料金が当面無料</b></span>
               </p>
+              <p className="rf-won"><Icon name="bld" /><span><a href="https://cloudcut.lei-inc.jp/" target="_blank" rel="noopener noreferrer">CloudCut</a> の取引先など、<b>すでに<i className="num">15</i>社以上が掲載決定</b></span></p>
               <p className="rf-cta">
                 <a className="btn" href="#contact">掲載を相談する</a>
               </p>
@@ -281,7 +298,7 @@ export default function ReferralPage() {
               <li><span className="ic"><Icon name="list" /></span><small>毎月の掲載料金</small><b>当面無料</b><p>先行募集中にご応募の企業</p></li>
               <li><span className="ic"><Icon name="users" /></span><small>紹介パートナー</small><b>経営層とつながる層</b><p>登録は審査制。組む相手は選べる</p></li>
               <li><span className="ic"><Icon name="link" /></span><small>紹介リンク</small><b>あとから追える</b><p>誰の紹介で、どこまで進んだか</p></li>
-              <li><span className="ic"><Icon name="eye" /></span><small>社名</small><b>公開・非公開を選択</b><p>伏せたままでも掲載できる</p></li>
+              <li><span className="ic"><Icon name="eye" /></span><small>社名</small><b>公開・非公開を選択</b><p>非公開なら、貴社が承諾した相手にだけ</p></li>
             </ul>
           </div>
         </section>
@@ -433,7 +450,7 @@ export default function ReferralPage() {
               </div>
               <div>
                 <dt>社名を出さずに掲載できる？</dt>
-                <dd><b>できます。</b>社名は公開・非公開を選べます。伏せたままでも掲載できます。</dd>
+                <dd><b>できます。</b>社名は公開・非公開を選べます。非公開の場合、社名が伝わるのは、貴社が承諾した紹介パートナーだけです。</dd>
               </div>
             </dl>
           </div>
@@ -445,6 +462,7 @@ export default function ReferralPage() {
               <h2>掲載を相談する</h2>
               <p className="lead">合うかどうかの確認だけでも構いません。</p>
               <ul className="rf-ck">
+                <li><Icon name="chk" />CloudCut の取引先など、すでに15社以上が掲載決定</li>
                 <li><Icon name="chk" />先行募集中のご応募は、毎月の掲載料金が当面無料</li>
                 <li><Icon name="chk" />相談しても、掲載の義務はありません</li>
               </ul>

@@ -607,3 +607,18 @@
 .rf-sc-logo.anon { display: inline-flex; align-items: center; gap: 5px; width: auto; padding: 0 12px; border: 0; background: var(--navy); color: #fff; font-size: 12.5px; white-space: nowrap; }
 .rf-sc-logo.anon svg { width: 15px; height: 15px; color: var(--green-on-navy); }
 @media print { .rf-sc-logo.anon { width: auto; padding: 0 5px; font-size: 6pt; gap: 2px; } .rf-sc-logo.anon svg { width: 8px; height: 8px; } }
+/* 掲載イメージ：架空のロゴ（マーク＋名前） */
+.rf-sc-logo.dm { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 2px; border: 0; background: none; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+.rf-sc-logo.dm svg { width: 26px; height: 26px; flex: none; }
+.rf-sc-logo.dm.a svg { fill: #2563eb; } .rf-sc-logo.dm.a svg path { fill: #2563eb; }
+.rf-sc-logo.dm.c svg { fill: #f97316; }
+.rf-sc-logo.dm svg .w { fill: #fff; }
+.rf-sc-logo.dm.c { font-style: italic; }
+/* すでに掲載が決まっている社数 */
+.rf-won { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #e6ecf8; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.rf-won svg { flex: none; color: var(--green-on-navy); }
+.rf-won b { color: #fff; font-weight: 800; }
+.rf-won i { font-style: normal; font-size: 1.7em; color: var(--green-on-navy); margin: 0 .08em; line-height: 1; }
+@media print { .rf-sc-logo.dm { font-size: 7pt; gap: 2px; } .rf-sc-logo.dm svg { width: 10px; height: 10px; } .rf-won { margin-top: 2mm; font-size: 8.5pt; } }
+.rf-won a { color: #fff; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--green-on-navy); }
+.rf-won a:hover { color: var(--green-on-navy); }
