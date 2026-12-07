@@ -58,7 +58,7 @@ export default function ReferralPartnerPage() {
             {/* メリットは2つ：紹介するだけ／成約したら契約が続く間ずっと。金額は説明用の見本 */}
             <div className="rf-mer">
               <div className="m m1">
-                <p className="no"><i>1</i>やることは</p>
+                <p className="no"><i>メリット1</i>やることは</p>
                 <p className="t">知人を<b>紹介するだけ</b></p>
                 <div className="ppl" aria-hidden="true">
                   <span className="me"><Icon name="user" /><small>あなた</small></span>
@@ -70,7 +70,7 @@ export default function ReferralPartnerPage() {
                 <p className="d">提案・見積・契約は、掲載企業が行います</p>
               </div>
               <div className="m m2">
-                <p className="no"><i>2</i>成約したら</p>
+                <p className="no"><i>メリット2</i>成約したら</p>
                 <p className="t">契約が続く間、<b>ずっと還元</b></p>
                 <div className="up num" aria-hidden="true">
                   <span style={{ height: '34%' }}><b>72万円</b><small>1年</small></span>
@@ -89,7 +89,7 @@ export default function ReferralPartnerPage() {
         <section className="tint" id="how">
           <div className="in">
             <div className="rf-sh">
-              <h2><i className="rf-no">1</i>紹介の流れと、紹介料を受け取る時点</h2>
+              <h2>紹介の流れと、紹介料を受け取る時点</h2>
             </div>
             <div className="rf-flc">
               <div className="rf-fl pt">
@@ -119,7 +119,7 @@ export default function ReferralPartnerPage() {
         <section id="types">
           <div className="in">
             <div className="rf-sh">
-              <h2><i className="rf-no">2</i>紹介料の型は、案件ごとに3つのどれか</h2>
+              <h2>紹介料の型は、案件ごとに3つのどれか</h2>
             </div>
             <div className="rf-g3 rf-ty">
               <div className="rf-card">
@@ -156,14 +156,14 @@ export default function ReferralPartnerPage() {
         <section className="tint" id="flow">
           <div className="in">
             <div className="rf-sh">
-              <h2><i className="rf-no">3</i>登録の進め方と、紹介できる相手</h2>
+              <h2>登録の進め方と、紹介できる相手</h2>
               <p>登録は審査制です</p>
             </div>
             <ol className="rf-steps sub">
               <li><span className="ic"><Icon name="pen" /></span><b>登録を申請</b><small>確認に3営業日ほど</small></li>
               <li><span className="ic"><Icon name="chat" /></span><b>面談・承認</b><small>オンラインで15〜20分</small></li>
               <li><span className="ic"><Icon name="doc" /></span><b>案件に応募</b><small>承認後に専用リンクを発行</small></li>
-              <li className="g"><span className="ic"><Icon name="link" /></span><b>紹介を開始</b><small>流れは①のとおり</small></li>
+              <li className="g"><span className="ic"><Icon name="link" /></span><b>紹介を開始</b><small>流れは上の図のとおり</small></li>
             </ol>
             <ul className="rf-rl">
               <li className="ok"><span className="ic"><Icon name="chk" /></span><div><b>紹介できる相手</b><p>もともと知り合いの経営者・役員</p></div></li>

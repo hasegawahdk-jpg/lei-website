@@ -201,7 +201,7 @@ export default function ReferralPage() {
             {/* メリットは2つ：紹介で経営層に届く／費用は成約してから */}
             <div className="rf-mer">
               <div className="m m1">
-                <p className="no"><i>1</i>紹介（リファラル）で</p>
+                <p className="no"><i>メリット1</i>紹介（リファラル）で</p>
                 <p className="t"><b>経営層に</b>アプローチ</p>
                 <div className="ppl" aria-hidden="true">
                   <span><Icon name="users" /><small>紹介パートナー</small></span>
@@ -213,7 +213,7 @@ export default function ReferralPage() {
                 <p className="d">知人からの紹介なので、決裁できる相手と最初から話せます</p>
               </div>
               <div className="m m2">
-                <p className="no"><i>2</i>費用は</p>
+                <p className="no"><i>メリット2</i>費用は</p>
                 <p className="t"><b>成約してから</b>発生</p>
                 <ol className="zero num" aria-hidden="true">
                   <li><small>掲載</small><b>0円</b></li>
@@ -232,7 +232,7 @@ export default function ReferralPage() {
         <section className="tint" id="how">
           <div className="in">
             <div className="rf-sh">
-              <h2><i className="rf-no">1</i>紹介の流れと、費用がかかる時点</h2>
+              <h2>紹介の流れと、費用がかかる時点</h2>
             </div>
             <div className="rf-flc">
               <div className="rf-fl">
@@ -269,7 +269,7 @@ export default function ReferralPage() {
         <section id="map">
           <div className="in">
             <div className="rf-sh">
-              <h2><i className="rf-no">2</i>ほかの紹介サービスとの違い</h2>
+              <h2>ほかの紹介サービスとの違い</h2>
               <p>ポジショニングマップ（各型の位置は当社の整理です <sup>※2</sup>）</p>
             </div>
             <div className="rf-pmw">
