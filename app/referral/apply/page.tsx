@@ -3,11 +3,11 @@ import ReferralForm from '@/components/referral/inquiry-form';
 import { Icon } from '@/components/referral/parts';
 import '../referral.css';
 
-// 掲載企業の申し込みフォームだけの短いページ。配布用の1枚（掲載企業向け）の QR の行き先。
+// 掲載企業の問い合わせフォームだけの短いページ。配布用の1枚（掲載企業向け）の QR の行き先。
 // くわしい案内は /referral。検索には出さない。
 const SERVICE_NAME = '法人サービス向け LTV成果報酬型リファラル営業プラットフォーム';
-const TITLE = `掲載のお申し込み｜${SERVICE_NAME}`;
-const DESCRIPTION = '法人向けサービスの掲載のお申し込みフォームです。先行募集中にご応募の企業は、毎月の掲載料金が当面無料です。';
+const TITLE = `掲載のお問い合わせ｜${SERVICE_NAME}`;
+const DESCRIPTION = '法人向けサービスの掲載のお問い合わせフォームです。先行募集中にご応募の企業は、毎月の掲載料金が当面無料です。';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -36,7 +36,7 @@ export default function ReferralApplyPage() {
           <div className="in">
             <div>
               <p className="rf-ey">法人向けサービスを提供する会社さまへ</p>
-              <h1>掲載を申し込む</h1>
+              <h1>掲載を相談する</h1>
               <p className="lead">経営層とつながりのある紹介パートナーが、貴社の法人向けサービスを紹介します。費用は、成約してから。</p>
               <ul className="rf-ck">
                 <li><Icon name="chk" />CloudCut の取引先など、すでに15社以上が掲載決定</li>

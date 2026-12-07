@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-// /referral 配下のフォーム（掲載企業の申し込み／紹介パートナーの登録申請）。
+// /referral 配下のフォーム（掲載企業の問い合わせ／紹介パートナーの登録申請）。
 // 送信先はサイト共通の /api/contact（info 宛の通知と、送った人への自動返信）。
 // API は「種類・会社名・お名前・メール・メッセージ」しか受けないので、ほかの項目はメッセージにまとめて送る。
 // 項目は 2026-12-07 の依頼メモのとおり。
@@ -10,10 +10,10 @@ type Kind = 'company' | 'partner';
 
 const TEXT = {
   company: {
-    topic: 'サービス掲載のお申し込み（紹介の販路）',
-    button: '掲載を申し込む',
+    topic: 'サービス掲載のお問い合わせ（紹介の販路）',
+    button: '問い合わせをする',
     idle: '2営業日以内に、担当よりメールでご連絡します。',
-    sent: 'お申し込みありがとうございます。2営業日以内に、担当よりメールでご連絡します。',
+    sent: 'お問い合わせありがとうございます。2営業日以内に、担当よりメールでご連絡します。',
   },
   partner: {
     topic: '紹介パートナーの登録申請',
@@ -129,8 +129,9 @@ export default function ReferralForm({ kind }: { kind: Kind }) {
             </div>
           </div>
           <div>
-            <label htmlFor="rf-company">ご所属（会社名・役職）<em>必須</em></label>
-            <input id="rf-company" name="company" required maxLength={200} autoComplete="organization" />
+            <label htmlFor="rf-company">ご所属・肩書き<em>必須</em></label>
+            <input id="rf-company" name="company" required maxLength={200} autoComplete="organization" placeholder="例：〇〇株式会社 取締役／フリーランス（経営顧問）" />
+            <p className="hint">会社にお勤めでない方は、「フリーランス」「顧問」「個人事業主」などとご記入ください。</p>
           </div>
           <div>
             <label htmlFor="rf-reach">経営層との接点<em>必須</em></label>

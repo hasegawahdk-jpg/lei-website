@@ -752,3 +752,4 @@
 .rf-mer .zero .go { background: var(--green); border-color: var(--green); box-shadow: 0 8px 18px rgba(4,120,87,.28); }
 .rf-mer .zero .go small { color: #d7f7e9; }
 .rf-mer .zero .go b { color: #fff; font-size: 18px; }
+.rf-form .hint { margin: 6px 0 0; font-size: 12px; color: var(--dim); line-height: 1.55; }
