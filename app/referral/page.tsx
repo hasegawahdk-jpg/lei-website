@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import InquiryForm from '@/components/referral/inquiry-form';
+import ReferralForm from '@/components/referral/inquiry-form';
+import { ICONS, Icon } from '@/components/referral/parts';
 import './referral.css';
 
 // 掲載する企業向けの営業ページ（1枚）。新しいドメインを取るまでの仮置きで、取得後はそちらへ転送する。
@@ -21,53 +22,6 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', url: '/referral', siteName: '株式会社LEI', locale: 'ja_JP', title: TITLE, description: DESCRIPTION },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
-
-const ICONS = {
-  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1',
-  mon: 'M3.5 5h17v11h-17zM9 20h6M12 16v4M7 12l3-3 2.5 2 4-4',
-  yen: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M8.5 7.5 12 12l3.5-4.5M12 12v5M9 12.500h6M9 15h6',
-  chk: 'M5 12.5l4.5 4.5L19 7.5',
-  cal: 'M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4',
-  user: 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 20c1.2-4 4.3-6 8-6s6.8 2 8 6',
-  box: 'M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.5v8',
-  tgt: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M12 11.5v1',
-  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2v2M19 18v2',
-  pen: 'M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5',
-  chat: 'M4 5h16v11H10l-4.5 3.5V16H4z',
-  doc: 'M6 3.5h9l3.5 3.5v13.500H6zM9 9h6M9 12.5h6M9 16h4',
-  clock: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 7.5V12l3 2',
-  bld: 'M4 20V6l8-3v17M12 9l8 2v9M3 20h18M7.5 9v.01M7.5 12.5v.01M7.5 16v.01M16 13.5v.01M16 16.5v.01',
-  users: 'M9 5a3 3 0 1 0 0 6a3 3 0 0 0 0-6M3.5 19c.6-3 2.700-4.600 5.500-4.600s4.900 1.600 5.500 4.600M15.5 5.5a3 3 0 0 1 0 5.500M17.5 14.800c1.700.600 2.700 2 3 4.200',
-  eye: 'M2.5 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.5 12 2.5 12zM12 9.200a2.800 2.800 0 1 0 0 5.600a2.800 2.800 0 0 0 0-5.600',
-  list: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',
-  shield: 'M12 3 5 6v6c0 4.200 2.900 7.400 7 9 4.100-1.600 7-4.800 7-9V6zM9 12l2.200 2.200L15.200 10',
-} as const;
-
-function Icon({ name }: { name: keyof typeof ICONS }) {
-  return (
-    <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={ICONS[name]} />
-    </svg>
-  );
-}
-
-// 12か月ぶんの目盛り（on = 紹介料がかかる月）
-function Months({ on, big = false, more = false }: { on: number; big?: boolean; more?: boolean }) {
-  return (
-    <>
-      <div className="rf-tl" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, n) => (
-          <i key={n} className={n < on ? (big ? 'on big' : 'on') : undefined} />
-        ))}
-        {more && <em>→</em>}
-      </div>
-      <div className="rf-tl-x" aria-hidden="true">
-        <span>成約</span>
-        <span>{more ? '12か月〜' : '12か月'}</span>
-      </div>
-    </>
-  );
-}
 
 // 掲載カードの見本3枚（紹介パートナーが見る一覧のイメージ）。実在の会社・条件は載せない。
 // 紹介料の型（契約中ずっと／1回だけ／12か月まで）と金額は、下の「紹介料の型」の見本と同じ数字にそろえる。
@@ -244,24 +198,32 @@ export default function ReferralPage() {
               </p>
             </div>
 
-            {/* 掲載イメージ（貴社のサービスが、紹介パートナーにこう見える） */}
-            <div className="rf-shot" role="img" aria-label="掲載イメージの見本。サービスのカードに、商材、合う相手、紹介料20%、期間、金額の例、紹介リンクを受け取るボタンが並ぶ">
-              <p className="rf-tag">掲載イメージ<span>貴社のサービスが、こう載ります</span></p>
-              <div className="rf-pc">
-                <div className="rf-pc-h">
-                  <span className="rf-logo">貴社の<br />ロゴ</span>
-                  <span><b>貴社のサービス名</b><small>問い合わせ対応AI（例）</small></span>
+            {/* メリットは2つ：紹介で経営層に届く／費用は成約してから */}
+            <div className="rf-mer">
+              <div className="m m1">
+                <p className="no"><i>1</i>紹介（リファラル）で</p>
+                <p className="t"><b>経営層に</b>アプローチ</p>
+                <div className="ppl" aria-hidden="true">
+                  <span><Icon name="users" /><small>紹介パートナー</small></span>
+                  <em>紹介</em>
+                  <span className="vip"><Icon name="user" /><small>経営層</small></span>
+                  <em>商談</em>
+                  <span className="me"><Icon name="bld" /><small>貴社</small></span>
                 </div>
-                <dl className="rf-row"><dt><Icon name="box" />商材</dt><dd>問い合わせの一次対応を、AIで自動化</dd></dl>
-                <dl className="rf-row"><dt><Icon name="tgt" />合う相手</dt><dd>従業員100名以上で、問い合わせ窓口のある会社</dd></dl>
-                <dl className="rf-row rate">
-                  <dt><Icon name="yen" />紹介料</dt>
-                  <dd><b className="num">20%</b><span>利用料に対して<br />契約中ずっと</span></dd>
-                </dl>
-                <dl className="rf-row ex"><dt>たとえば</dt><dd><span>月30万円の利用なら</span><b className="num">毎月 6万円</b></dd></dl>
-                <div className="rf-go"><span><Icon name="link" />紹介リンクを受け取る</span></div>
+                <p className="d">知人からの紹介なので、決裁できる相手と最初から話せます</p>
               </div>
-              <p className="rf-viz-n">内容・金額は見本です</p>
+              <div className="m m2">
+                <p className="no"><i>2</i>費用は</p>
+                <p className="t"><b>成約してから</b>発生</p>
+                <ol className="zero num" aria-hidden="true">
+                  <li><small>掲載</small><b>0円</b></li>
+                  <li><small>紹介</small><b>0円</b></li>
+                  <li><small>商談</small><b>0円</b></li>
+                  <li><small>提案</small><b>0円</b></li>
+                  <li className="go"><small>成約</small><b>紹介料</b></li>
+                </ol>
+                <p className="d">商談だけでは 0円。先行募集中のご応募は、<b>毎月の掲載料金も当面無料</b></p>
+              </div>
             </div>
           </div>
         </div>
@@ -349,25 +311,35 @@ export default function ReferralPage() {
             <div className="rf-sh">
               <h2>紹介料の払い方は、3つから選べます</h2>
             </div>
-            <div className="rf-g3">
+            <div className="rf-g3 rf-ty">
               <div className="rf-card">
                 <h3>1回だけ<small>成約時のみ</small></h3>
-                <Months on={1} big />
-                <p className="rf-ex num"><span>500万円 × 10%</span><b>50万円を1回</b></p>
+                <div className="one num" aria-hidden="true"><span><b>50</b>万円</span></div>
+                <p className="rf-ex num"><u>例</u><span>500万円 × 10%</span><b>50万円を1回</b></p>
               </div>
               <div className="rf-card">
                 <h3>期間を決めて<i>例：12か月まで</i><small>毎月の利用料から</small></h3>
-                <Months on={12} />
-                <p className="rf-ex num"><span>月10万円 × 20%</span><b>毎月2万円</b></p>
+                <div className="up num" aria-hidden="true">
+                  <span style={{ height: '28%' }}><b>6万円</b><small>3か月</small></span>
+                  <span style={{ height: '50%' }}><b>12万円</b><small>6か月</small></span>
+                  <span style={{ height: '72%' }}><b>18万円</b><small>9か月</small></span>
+                  <span style={{ height: '94%' }}><b>24万円</b><small>12か月</small></span>
+                </div>
+                <p className="rf-ex num"><u>例</u><span>月10万円 × 20%</span><b>毎月2万円</b></p>
               </div>
               <div className="rf-card hot">
                 <h3>契約中ずっと<em>LTV成果報酬</em><small>LTVに応じて少しずつ</small></h3>
-                <Months on={12} more />
-                <p className="rf-ex num"><span>月30万円 × 20%</span><b>毎月6万円</b></p>
+                <div className="up num" aria-hidden="true">
+                  <span style={{ height: '34%' }}><b>72万円</b><small>1年</small></span>
+                  <span style={{ height: '64%' }}><b>144万円</b><small>2年</small></span>
+                  <span style={{ height: '94%' }}><b>216万円</b><small>3年</small></span>
+                  <em>↗</em>
+                </div>
+                <p className="rf-ex num"><u>例</u><span>月30万円 × 20%</span><b>毎月6万円</b></p>
               </div>
             </div>
             <p className="rf-smpl">
-              <span className="smp">見本</span>金額は見本で、実績ではありません。紹介料の率・期間・成果の条件は、掲載企業ごとに決めます。
+              <span className="smp">見本</span>棒は、紹介料の累計です。金額は見本で、実績ではありません。紹介料の率・期間・成果の条件は、掲載企業ごとに決めます。
             </p>
           </div>
         </section>
@@ -471,9 +443,16 @@ export default function ReferralPage() {
                 または info@lei-inc.jp ／ 03-5843-6961（株式会社LEI）まで
               </p>
             </div>
-            <InquiryForm />
+            <ReferralForm kind="company" />
           </div>
         </section>
+
+        <div className="rf-x">
+          <div className="in">
+            <span>経営層とつながりのある方へ</span>
+            <a href="/referral/partner">紹介パートナーとして登録したい方は、こちら →</a>
+          </div>
+        </div>
 
         <div className="rf-notes">
           <div className="in">

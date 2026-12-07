@@ -2,18 +2,56 @@
 
 import { useState } from 'react';
 
-// 掲載の相談フォーム。送信先はサイト共通の /api/contact（info 宛の通知とお客様への自動返信）。
-// API は「種類・会社名・お名前・メール・メッセージ」しか受けないので、サービスのURLはメッセージの先頭に入れて送る。
-const TOPIC = 'サービス掲載のご相談（紹介の販路）';
+// /referral 配下のフォーム（掲載企業の申し込み／紹介パートナーの登録申請）。
+// 送信先はサイト共通の /api/contact（info 宛の通知と、送った人への自動返信）。
+// API は「種類・会社名・お名前・メール・メッセージ」しか受けないので、ほかの項目はメッセージにまとめて送る。
+// 項目は 2026-12-07 の依頼メモのとおり。
+type Kind = 'company' | 'partner';
 
-export default function InquiryForm() {
+const TEXT = {
+  company: {
+    topic: 'サービス掲載のお申し込み（紹介の販路）',
+    button: '掲載を申し込む',
+    idle: '2営業日以内に、担当よりメールでご連絡します。',
+    sent: 'お申し込みありがとうございます。2営業日以内に、担当よりメールでご連絡します。',
+  },
+  partner: {
+    topic: '紹介パートナーの登録申請',
+    button: '紹介パートナー登録を申請する',
+    idle: '内容を確認し、3営業日ほどでメールでご連絡します。',
+    sent: 'ご登録の申請ありがとうございます。内容を確認し、3営業日ほどでメールでご連絡します。',
+  },
+} as const;
+
+const v = (s?: string) => s?.trim() || '（未記入）';
+
+export default function ReferralForm({ kind }: { kind: Kind }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const t = TEXT[kind];
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === 'sending') return;
     const form = e.currentTarget;
     const d = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const message =
+      kind === 'company'
+        ? [
+            `サービス名: ${v(d.service)}`,
+            `サービスのURL: ${v(d.url)}`,
+            `想定の紹介単価: ${v(d.price)}`,
+            '',
+            'すでにある紹介プログラムの詳細:',
+            v(d.program),
+          ].join('\n')
+        : [
+            '経営層との接点:',
+            v(d.reach),
+            '',
+            `リンク1: ${v(d.link1)}`,
+            `リンク2: ${v(d.link2)}`,
+            `リンク3: ${v(d.link3)}`,
+          ].join('\n');
     setStatus('sending');
     try {
       const res = await fetch('/api/contact', {
@@ -23,8 +61,8 @@ export default function InquiryForm() {
           company: d.company,
           name: d.name,
           email: d.email,
-          topic: TOPIC,
-          message: `掲載したいサービス: ${d.service?.trim() || '（未記入）'}\n\n${d.message ?? ''}`.trim(),
+          topic: t.topic,
+          message,
           website: d.website,
         }),
       });
@@ -38,41 +76,87 @@ export default function InquiryForm() {
 
   return (
     <form className="rf-form" onSubmit={onSubmit}>
-      <div>
-        {/* ボット対策のダミー欄（人には見えない） */}
-        <div className="hp" aria-hidden="true">
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </div>
-        <label htmlFor="rf-company">会社名<em>必須</em></label>
-        <input id="rf-company" name="company" required maxLength={200} autoComplete="organization" />
+      {/* ボット対策のダミー欄（人には見えない） */}
+      <div className="hp" aria-hidden="true">
+        <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="row2">
-        <div>
-          <label htmlFor="rf-name">お名前<em>必須</em></label>
-          <input id="rf-name" name="name" required maxLength={100} autoComplete="name" />
-        </div>
-        <div>
-          <label htmlFor="rf-email">メールアドレス<em>必須</em></label>
-          <input id="rf-email" name="email" type="email" required maxLength={254} autoComplete="email" />
-        </div>
-      </div>
-      <div>
-        <label htmlFor="rf-service">掲載したいサービス（名前かURL）<i>任意</i></label>
-        <input id="rf-service" name="service" maxLength={300} />
-      </div>
-      <div>
-        <label htmlFor="rf-message">聞きたいこと<i>任意</i></label>
-        <textarea id="rf-message" name="message" maxLength={4000} />
-      </div>
+
+      {kind === 'company' ? (
+        <>
+          <div>
+            <label htmlFor="rf-company">会社名<em>必須</em></label>
+            <input id="rf-company" name="company" required maxLength={200} autoComplete="organization" />
+          </div>
+          <div className="row2">
+            <div>
+              <label htmlFor="rf-name">ご担当者のお名前<em>必須</em></label>
+              <input id="rf-name" name="name" required maxLength={100} autoComplete="name" />
+            </div>
+            <div>
+              <label htmlFor="rf-email">メールアドレス<em>必須</em></label>
+              <input id="rf-email" name="email" type="email" required maxLength={254} autoComplete="email" />
+            </div>
+          </div>
+          <div className="row2">
+            <div>
+              <label htmlFor="rf-service">サービス名<em>必須</em></label>
+              <input id="rf-service" name="service" required maxLength={200} />
+            </div>
+            <div>
+              <label htmlFor="rf-url">サービスの URL<em>必須</em></label>
+              <input id="rf-url" name="url" required maxLength={300} inputMode="url" autoCapitalize="none" placeholder="https://" />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="rf-price">想定の紹介単価<i>任意</i></label>
+            <input id="rf-price" name="price" maxLength={300} placeholder="例：月額の20%を12か月／成約1件で10万円" />
+          </div>
+          <div>
+            <label htmlFor="rf-program">すでにある紹介プログラムの詳細<i>任意</i></label>
+            <textarea id="rf-program" name="program" maxLength={3000} placeholder="例：紹介料の条件、対象のお客さま、いまの紹介の件数" />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="row2">
+            <div>
+              <label htmlFor="rf-name">お名前<em>必須</em></label>
+              <input id="rf-name" name="name" required maxLength={100} autoComplete="name" />
+            </div>
+            <div>
+              <label htmlFor="rf-email">メールアドレス<em>必須</em></label>
+              <input id="rf-email" name="email" type="email" required maxLength={254} autoComplete="email" />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="rf-company">ご所属（会社名・役職）<em>必須</em></label>
+            <input id="rf-company" name="company" required maxLength={200} autoComplete="organization" />
+          </div>
+          <div>
+            <label htmlFor="rf-reach">経営層との接点<em>必須</em></label>
+            <textarea id="rf-reach" name="reach" required maxLength={3000} placeholder="例：どんな業界の、どんな立場の方と、どういうつながりがあるか" />
+          </div>
+          <div>
+            <label htmlFor="rf-link1">SNS などのリンク<i>任意・3つまで</i></label>
+            <div className="links">
+              <input id="rf-link1" name="link1" maxLength={300} inputMode="url" autoCapitalize="none" placeholder="LinkedIn・X・Facebook・note・会社の紹介ページなど" />
+              <input name="link2" maxLength={300} inputMode="url" autoCapitalize="none" aria-label="SNS などのリンク 2" />
+              <input name="link3" maxLength={300} inputMode="url" autoCapitalize="none" aria-label="SNS などのリンク 3" />
+            </div>
+          </div>
+          <p className="nt">登録は審査制です。資格やお勤め先の決まりにより、紹介料を受け取れない場合があります。</p>
+        </>
+      )}
+
       <button className="btn" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? '送信中…' : '掲載を相談する'}
+        {status === 'sending' ? '送信中…' : t.button}
       </button>
       <p role="status" aria-live="polite" className={`st${status === 'sent' ? ' ok' : status === 'error' ? ' ng' : ''}`}>
         {status === 'sent'
-          ? '受け付けました。2営業日以内に、担当者からメールでご連絡します。'
+          ? t.sent
           : status === 'error'
             ? '送信できませんでした。お手数ですが info@lei-inc.jp まで直接ご連絡ください。'
-            : '2営業日以内に、担当者からメールでご連絡します。'}
+            : t.idle}
       </p>
     </form>
   );

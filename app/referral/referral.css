@@ -622,3 +622,133 @@
 @media print { .rf-sc-logo.dm { font-size: 7pt; gap: 2px; } .rf-sc-logo.dm svg { width: 10px; height: 10px; } .rf-won { margin-top: 2mm; font-size: 8.5pt; } }
 .rf-won a { color: #fff; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--green-on-navy); }
 .rf-won a:hover { color: var(--green-on-navy); }
+
+/* ===== 2026-12-07 申し込みページ（/referral/apply）と紹介パートナー向けページ（/referral/partner） ===== */
+.rf-form .links { display: grid; gap: 8px; }
+.rf-form .nt { font-size: 12.5px; color: var(--dim); line-height: 1.6; background: var(--soft); border-radius: 10px; padding: 9px 12px; }
+.rf-form input::placeholder, .rf-form textarea::placeholder { color: #9aa6ba; font-size: 14px; }
+.rf-head .btn.ghost { background: transparent; border: 1.5px solid var(--navy-line); color: #fff; }
+.rf-contact h1 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; line-height: 1.3; }
+.rf section.rf-solo { padding: 44px 0 56px; min-height: 72vh; background: radial-gradient(circle at 85% 0, #24427a 0, transparent 55%), var(--navy); }
+.rf-solo .in { align-items: start; }
+.rf-solo .lead { word-break: keep-all; overflow-wrap: anywhere; }
+.rf-back { margin-top: 22px; font-size: 14px; font-weight: 700; }
+.rf-back a { color: var(--green-on-navy); text-underline-offset: 3px; }
+
+/* パートナー向け：最初の画面の右のカード（紹介料の例） */
+.rf-pex { width: 100%; max-width: 380px; justify-self: center; }
+.rf-pex .cap { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--navy-dim); margin-bottom: 10px; }
+.rf-pex .cap i { width: 10px; height: 10px; border-radius: 50%; background: var(--green-on-navy); box-shadow: 0 0 0 4px rgba(52,211,153,.22); }
+.rf-pex .cap b { color: #fff; font-weight: 800; }
+.rf-pex .box { background: var(--paper); color: var(--fg); border-radius: 18px; padding: 20px 20px 16px; box-shadow: 0 28px 56px rgba(2,8,23,.45); }
+.rf-pex .k { font-size: 12.5px; font-weight: 700; color: var(--faint); }
+.rf-pex .f { font-size: 22px; font-weight: 800; line-height: 1.4; }
+.rf-pex .f span { color: var(--faint); font-weight: 700; }
+.rf-pex .a { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; background: var(--green-soft); border: 1px solid var(--green-line); border-radius: 12px; padding: 8px 14px; font-size: 30px; font-weight: 800; color: var(--green-ink); line-height: 1.3; }
+.rf-pex .a small { font-size: 13px; font-weight: 800; }
+.rf-pex .s { margin-top: 12px; font-size: 15px; font-weight: 700; text-align: right; }
+.rf-pex .s b { font-size: 20px; color: var(--green-ink); }
+.rf-pex .n { font-size: 12px; color: var(--faint); text-align: right; }
+.rf-pex .rf-shot-n { margin-top: 10px; }
+
+/* パートナー向け：流れ図は「あなた」の行を目立たせる */
+.rf-fl.pt .l1 { color: var(--navy-dim); }
+.rf-fl.pt .l1 span { border-color: var(--navy-line); background: var(--navy-2); }
+.rf-fl.pt .l2 { color: var(--green-on-navy); font-weight: 800; }
+.rf-fl.pt .l2 span { border-color: var(--green-on-navy); background: rgba(52,211,153,.12); }
+.rf-fl .ln small { display: block; font-size: 10.5px; font-weight: 700; color: var(--navy-dim); }
+.rf-fl.pt .co b { color: #c9d5ea; }
+.rf-fl.pt .s2, .rf-fl.pt .s3 { border: 1.5px solid var(--green-on-navy); background: rgba(52,211,153,.1); }
+.rf-fl.pt .s2 i, .rf-fl.pt .s3 i { background: var(--green-on-navy); }
+.rf-fl.pt .s2 span, .rf-fl.pt .s3 span { color: #d7f7e9; }
+.rf-fl .bx u { position: absolute; left: 10px; top: -11px; text-decoration: none; background: var(--green-on-navy); color: var(--navy); font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 10px; white-space: nowrap; line-height: 1.6; }
+.rf-fl.pt .fee0 b { font-size: 22px; }
+
+/* パートナー向け：登録の進め方（小さな添え書き）と、紹介できる相手 */
+.rf-steps.sub small { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; }
+.rf-rl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.rf-rl li { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; min-width: 0; }
+.rf-rl .ic { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--soft); color: var(--navy); display: grid; place-items: center; font-size: 22px; font-weight: 800; line-height: 1; }
+.rf-rl .ok .ic { background: var(--green-soft); color: var(--green-ink); }
+.rf-rl .ok .ic svg { stroke-width: 2.8; }
+.rf-rl .ng .ic { background: #fee2e2; color: #b91c1c; }
+.rf-rl b { display: block; font-size: 16px; font-weight: 800; line-height: 1.4; }
+.rf-rl p { font-size: 13.5px; color: var(--dim); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.rf section.rf-why-top { padding: 52px 0 0; }
+.rf-faq.flat { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .rf-fl .bx u { display: none; }
+  .rf-rl { grid-template-columns: 1fr; gap: 8px; margin-top: 22px; }
+}
+@media (max-width: 720px) {
+  .rf-head .btn.ghost { font-size: 12px; padding: 7px 10px; white-space: nowrap; }
+  .rf section.rf-solo { padding: 30px 0 40px; }
+  .rf section.rf-why-top { padding-top: 40px; }
+  .rf-steps.sub small { font-size: 11.5px; }
+}
+.rf-pex .rf-shot-n { font-size: 11.5px; color: var(--navy-dim); text-align: right; }
+
+/* ===== 2026-12-07 パートナー向け：メリット2つ／積み上がる見せ方／相互リンク ===== */
+.rf-mer { width: 100%; max-width: 400px; justify-self: center; display: grid; gap: 12px; }
+.rf-mer .m { background: var(--paper); color: var(--fg); border-radius: 18px; padding: 16px 18px 14px; box-shadow: 0 22px 48px rgba(2,8,23,.4); }
+.rf-mer .m2 { border: 2px solid var(--green-on-navy); }
+.rf-mer .no { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--faint); }
+.rf-mer .no i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12.5px; display: grid; place-items: center; }
+.rf-mer .t { font-size: 25px; font-weight: 800; line-height: 1.35; margin-top: 2px; }
+.rf-mer .t b { color: var(--green-ink); font-weight: 800; background: linear-gradient(transparent 62%, rgba(52,211,153,.4) 62%); }
+.rf-mer .d { font-size: 12.5px; color: var(--dim); margin-top: 8px; line-height: 1.5; }
+.rf-mer .d b { color: var(--green-ink); font-size: 14.5px; }
+.rf-mer .ppl { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; margin-top: 12px; }
+.rf-mer .ppl span { flex: none; width: 76px; display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--dim); text-align: center; white-space: nowrap; }
+.rf-mer .ppl span svg { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--soft); border: 1.5px solid var(--border); color: var(--navy); }
+.rf-mer .ppl .me { color: var(--green-ink); }
+.rf-mer .ppl .me svg { background: var(--green); border-color: var(--green); color: #fff; }
+.rf-mer .ppl em { flex: 1; position: relative; font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--green-ink); text-align: center; margin-top: 4px; padding-bottom: 6px; border-bottom: 2.5px solid var(--green); }
+.rf-mer .ppl em::after { content: ""; position: absolute; right: -2px; bottom: -6.500px; border: 5px solid transparent; border-left: 8px solid var(--green); border-right: 0; }
+.rf-mer .ppl em.dim { color: var(--faint); border-bottom: 2px dashed #b9c6dc; }
+.rf-mer .ppl em.dim::after { border-left-color: #b9c6dc; }
+.rf-mer .rf-shot-n { font-size: 11px; color: var(--navy-dim); text-align: right; line-height: 1.5; }
+/* 右上がりの棒（累計） */
+.rf .up { display: flex; align-items: flex-end; gap: 8px; height: 150px; margin-top: 14px; padding-bottom: 20px; position: relative; }
+.rf .up span { flex: 1; position: relative; min-width: 0; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #34d399, var(--green)); display: flex; justify-content: center; }
+.rf .up span b { position: absolute; top: -22px; font-size: 14.5px; font-weight: 800; color: var(--green-ink); white-space: nowrap; }
+.rf .up span small { position: absolute; bottom: -20px; font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+.rf .up span:last-of-type b { font-size: 17px; top: -25px; }
+.rf .up em { flex: none; align-self: flex-start; font-style: normal; font-size: 30px; font-weight: 800; color: var(--green); line-height: 1; margin-left: -2px; }
+.rf-mer .up { height: 128px; }
+.rf-ty .rf-card { display: flex; flex-direction: column; }
+.rf-ty .rf-card .rf-ex { margin-top: auto; }
+.rf-ty .up, .rf-ty .one { margin-bottom: 14px; }
+.rf-ty .one { height: 150px; margin-top: 14px; display: grid; place-items: center; }
+.rf-ty .one span { width: 128px; height: 128px; border-radius: 50%; background: linear-gradient(160deg, #34d399, var(--green)); color: #fff; display: grid; place-items: center; align-content: center; font-size: 17px; font-weight: 800; line-height: 1.1; box-shadow: 0 10px 24px rgba(4,120,87,.25), inset 0 0 0 5px rgba(255,255,255,.25); }
+.rf-ty .one b { display: block; font-size: 44px; }
+/* 掲載企業向け ⇄ 紹介パートナー向け */
+.rf-x { background: var(--soft); border-top: 1px solid var(--line); padding: 16px 0; }
+.rf-x .in { display: flex; align-items: center; justify-content: center; gap: 6px 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--dim); }
+.rf-x a { font-weight: 800; color: var(--green-ink); text-underline-offset: 3px; }
+.rf-x + .rf-notes { border-top: 0; padding-top: 0; }
+@media (max-width: 720px) {
+  .rf-mer .t { font-size: 22px; }
+  .rf-head .btn { white-space: nowrap; }
+}
+@media print { .rf-x { display: none; } }
+.rf .up { margin-top: 34px; height: 140px; }
+.rf-mer .up { height: 120px; }
+.rf-ty .one { height: 140px; margin-top: 34px; }
+@media (max-width: 720px) { .rf-head .btn { font-size: 12px; padding: 7px 10px; } }
+/* 見本の式の箱に「例」の札 */
+.rf-ex u { text-decoration: none; flex: none; align-self: center; background: var(--green); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 5px; padding: 0 7px; line-height: 1.7; }
+.rf-ex { justify-content: flex-start; }
+.rf-ex b { margin-left: auto; }
+.rf-won i.txt { font-size: 1.15em; margin: 0 .1em; }
+/* 掲載企業向けのメリット：経営層を目立たせる／0円が続いて成約で発生 */
+.rf-mer .ppl .vip { color: var(--navy); }
+.rf-mer .ppl .vip svg { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 0 0 4px rgba(15,27,51,.12); }
+.rf-mer .zero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 1.35fr; gap: 5px; margin-top: 12px; }
+.rf-mer .zero li { position: relative; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 7px 2px 8px; text-align: center; line-height: 1.3; }
+.rf-mer .zero small { display: block; font-size: 11px; font-weight: 700; color: var(--faint); }
+.rf-mer .zero b { display: block; font-size: 19px; font-weight: 800; color: var(--navy); }
+.rf-mer .zero .go { background: var(--green); border-color: var(--green); box-shadow: 0 8px 18px rgba(4,120,87,.28); }
+.rf-mer .zero .go small { color: #d7f7e9; }
+.rf-mer .zero .go b { color: #fff; font-size: 18px; }
