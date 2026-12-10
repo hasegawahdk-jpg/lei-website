@@ -800,3 +800,43 @@
 .rf-mer .rf-shot-n { color: var(--faint); }
 .rf-solo .rf-back a { color: var(--green-ink); }
 .rf-solo .rf-form { box-shadow: 0 1px 2px rgba(31,61,47,.05), 0 16px 40px rgba(31,61,47,.10); border: 1px solid var(--border); }
+
+/* ===== 2026-12-11 「紹介の流れ」の図を明るく: 白い地に細い枠。STEP の札は深緑、
+   お金が動く所（成約・紹介料・継続）だけ苔色。矢印も苔色（青紫が残っていたのを直す） ===== */
+.rf-flc { background: #fff; color: var(--fg); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(31,61,47,.04), 0 14px 36px rgba(31,61,47,.07); }
+.rf-fl { --ln: #8FAE95; }
+.rf-fl .ln { color: var(--dim); font-weight: 700; }
+.rf-fl .ln span { background: var(--soft); border-color: var(--border); color: var(--navy); }
+.rf-fl .l1 { color: var(--green-ink); }
+.rf-fl .l1 span { background: var(--green-soft); border-color: var(--green); color: var(--green-ink); }
+.rf-fl .ln small { color: var(--faint); }
+.rf-fl .bx { background: #FBF8F1; border-color: var(--border); }
+.rf-fl .bx i { background: var(--navy); color: #fff; }
+.rf-fl .bx b { color: var(--navy); }
+.rf-fl .bx span { color: var(--dim); }
+.rf-fl .goal { background: var(--green-soft); border: 1.5px solid var(--green); }
+.rf-fl .goal i { background: var(--green); }
+.rf-fl .goal span { color: var(--green-ink); }
+.rf-fl .tl { border-color: var(--border); background: #fff; }
+.rf-fl .tl b { color: var(--dim); }
+.rf-fl .t2 { border-color: var(--green-line); background: var(--green-soft); }
+.rf-fl .t2 em, .rf-fl .t2 b { color: var(--green-ink); }
+.rf-fl .fee0 { border-color: var(--border); background: #FBF8F1; }
+.rf-fl .fee0 b { color: var(--navy); }
+.rf-fl .fee0 span { color: var(--dim); }
+.rf-fl .fee1 { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(59,110,82,.22); }
+.rf-fl .fee2 { border-color: var(--green-line); color: var(--green-ink); background: #fff; }
+/* 紹介パートナー向け（.pt）: 「あなた」の段を苔色に */
+.rf-fl.pt .l1 { color: var(--dim); }
+.rf-fl.pt .l1 span { background: var(--soft); border-color: var(--border); color: var(--navy); }
+.rf-fl.pt .l2 { color: var(--green-ink); }
+.rf-fl.pt .l2 span { background: var(--green-soft); border-color: var(--green); color: var(--green-ink); }
+.rf-fl.pt .co b { color: var(--navy); }
+.rf-fl.pt .s2, .rf-fl.pt .s3 { background: var(--green-soft); border: 1.5px solid var(--green); }
+.rf-fl.pt .s2 i, .rf-fl.pt .s3 i { background: var(--green); color: #fff; }
+.rf-fl.pt .s2 span, .rf-fl.pt .s3 span { color: var(--green-ink); }
+.rf-fl .bx u { background: var(--green); color: #fff; }
+@media (max-width: 900px) {
+  .rf-fl .co em { background: var(--navy); color: #fff; }
+  .rf-fl .pa em { border-color: var(--green-line); color: var(--green-ink); }
+}
