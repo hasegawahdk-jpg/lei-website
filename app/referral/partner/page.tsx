@@ -28,8 +28,8 @@ export default function ReferralPartnerPage() {
       <header className="rf-head">
         <div className="in">
           <p className="rf-name">
-            <small>紹介パートナー向けのご案内<i>2027年1Qに正式公開予定</i></small>
-            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
+            <img className="rf-brand" src="/referral/referral-gate-header-white.svg" alt={SERVICE_NAME} width={330} height={47} />
+            <span className="rf-for">紹介パートナー向け</span>
           </p>
           <nav className="rf-nav" aria-label="ページ内の案内">
             <a href="#how">しくみ</a>
