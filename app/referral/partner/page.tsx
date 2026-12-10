@@ -29,8 +29,14 @@ export default function ReferralPartnerPage() {
         <div className="in">
           <p className="rf-name">
             <small>紹介パートナー向けのご案内<i>2027年1Qに正式公開予定</i></small>
-            <img className="rf-brand" src="/referral/referral-gate.svg" alt={SERVICE_NAME} width={289} height={76} />
+            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
+          <nav className="rf-nav" aria-label="ページ内の案内">
+            <a href="#how">しくみ</a>
+            <a href="#types">紹介料</a>
+            <a href="#faq">よくある質問</a>
+            <a className="x" href="/referral">掲載をご希望の企業の方へ</a>
+          </nav>
           <a className="btn" href="#contact">紹介パートナー登録を申請する</a>
         </div>
       </header>
@@ -51,7 +57,7 @@ export default function ReferralPartnerPage() {
               </p>
               <p className="rf-won"><Icon name="users" /><span><a href="https://cloudcut.lei-inc.jp/partner" target="_blank" rel="noopener noreferrer">CloudCut の紹介パートナー</a>など、<b>すでに<i className="txt">数十名</i>が事前登録済み</b></span></p>
               <p className="rf-cta">
-                <a className="btn" href="#contact">紹介パートナー登録を申請する</a>
+                <a className="btn" href="#contact"><span className="tag">かんたん3分・無料</span>紹介パートナー登録を申請する</a>
               </p>
             </div>
 
@@ -112,6 +118,34 @@ export default function ReferralPartnerPage() {
                 <p className="fee2"><i>契約が続く間、紹介料は</i><b>設定により継続</b><span><a href="#types">型は3つ</a></span></p>
               </div>
             </div>
+
+            {/* ④ 紹介の会話の例（実在の声ではない。見本と明記） */}
+            <div className="rf-voice">
+              <p className="rf-voice-h"><u>例</u>紹介は、こんな会話から始まります</p>
+              <ul>
+                <li className="me">
+                  <span className="who"><Icon name="user" /><b>あなた</b></span>
+                  <p>経費の見直しで困っていると言っていましたよね。合いそうなサービスがあるので、話だけ聞いてみませんか。</p>
+                </li>
+                <li>
+                  <span className="who"><Icon name="users" /><b>知り合いの経営者</b></span>
+                  <p>ちょうど探していたところです。来週なら時間が取れます。</p>
+                </li>
+                <li>
+                  <span className="who"><Icon name="bld" /><b>掲載企業</b></span>
+                  <p>ご紹介ありがとうございます。ここから先の説明と提案は、私たちが行います。</p>
+                </li>
+              </ul>
+            </div>
+
+            {/* ⑤ 紹介の前に、掲載企業と打ち合わせできる */}
+            <p className="rf-pre">
+              <span><Icon name="chat" /></span>
+              <span>
+                <b>大切な知り合いを紹介する前に、掲載企業の担当者と打ち合わせできます。</b>
+                サービスの中身や、どんな相手に合うかを確かめてから紹介できます。
+              </span>
+            </p>
           </div>
         </section>
 
@@ -211,6 +245,10 @@ export default function ReferralPartnerPage() {
               <div>
                 <dt>社名が非公開の案件は？</dt>
                 <dd>応募の時点では、社名は見えません。<b>掲載企業があなたを承諾したあと</b>に伝わります。</dd>
+              </div>
+              <div>
+                <dt>紹介する前に、サービスを詳しく知りたい</dt>
+                <dd><b>掲載企業の担当者と、事前に打ち合わせできます。</b>中身と、合う相手を確かめてから紹介してください。</dd>
               </div>
               <div>
                 <dt>誰でも登録できる？</dt>

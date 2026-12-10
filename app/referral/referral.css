@@ -840,3 +840,53 @@
   .rf-fl .co em { background: var(--navy); color: #fff; }
   .rf-fl .pa em { border-color: var(--green-line); color: var(--green-ink); }
 }
+
+/* ===== 2026-12-11 Saleshub を参考に: 上の帯だけ深緑（白のロゴ）＋ページ内ナビ／ボタンの札／会話の例／事前の打ち合わせ ===== */
+.rf-head { background: var(--navy); color: #fff; border-bottom: 1px solid var(--navy-line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rf-name small { color: var(--green-on-navy); }
+.rf-name small i { color: var(--navy-dim); border-left-color: var(--navy-line); }
+.rf-head .btn { background: #F5F0E4; color: var(--navy); }
+.rf-head .btn:hover { background: #fff; }
+.rf-head .btn.ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
+.rf-nav { display: flex; align-items: center; gap: 4px 22px; margin-left: auto; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.rf-nav a { color: rgba(255,255,255,.86); text-decoration: none; padding: 6px 0; }
+.rf-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--green-on-navy); }
+.rf-nav .x { padding-left: 22px; border-left: 1px solid var(--navy-line); color: var(--green-on-navy); }
+.rf-head .rf-nav ~ .btn { margin-left: 8px; }
+.rf section[id] { scroll-margin-top: 68px; }
+@media (max-width: 1080px) {
+  .rf-nav { display: none; }
+  .rf-head .rf-nav ~ .btn { margin-left: auto; }
+}
+@media print { .rf-nav { display: none; } }
+
+/* ③ ボタンの上の札 */
+.rf-cta { margin-top: 36px; }
+.rf-cta .btn { position: relative; }
+.rf-cta .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #fff; color: var(--green-ink); border: 1.5px solid var(--green); border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1; padding: 5px 12px; white-space: nowrap; letter-spacing: .02em; }
+
+/* ④ 会話の例 */
+.rf-voice { margin-top: 28px; }
+.rf-voice-h { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--navy); }
+.rf-voice-h u { text-decoration: none; background: var(--green); color: #fff; font-size: 11.5px; border-radius: 5px; padding: 0 7px; line-height: 1.7; }
+.rf-voice ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rf-voice li { display: flex; align-items: flex-start; gap: 12px; }
+.rf-voice .who { flex: none; width: 64px; display: grid; justify-items: center; gap: 4px; }
+.rf .rf-voice .who svg.i { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: #fff; border: 1.5px solid var(--border); color: var(--navy); }
+.rf-voice .who b { font-size: 11px; color: var(--dim); text-align: center; line-height: 1.3; }
+.rf .rf-voice .me .who svg.i { background: var(--green); border-color: var(--green); color: #fff; }
+.rf-voice .me .who b { color: var(--green-ink); }
+.rf-voice li p { position: relative; flex: 1; min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; color: var(--fg); box-shadow: 0 1px 2px rgba(31,61,47,.04); }
+.rf-voice li p::before { content: ""; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; background: inherit; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
+.rf-voice .me p { background: var(--green-soft); border-color: var(--green-line); }
+.rf-voice .me p::before { border-color: var(--green-line); }
+
+/* ⑤ 紹介の前の打ち合わせ */
+.rf-pre { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 22px auto 0; background: #fff; border: 1.5px solid var(--green); border-radius: 14px; padding: 14px 18px; font-size: 14px; color: var(--dim); line-height: 1.65; }
+.rf-pre > span:first-child { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink); display: grid; place-items: center; }
+.rf .rf-pre svg.i { width: 22px; height: 22px; }
+.rf-pre b { display: block; color: var(--navy); font-size: 15px; }
+@media (max-width: 900px) {
+  .rf-voice ul { grid-template-columns: 1fr; gap: 12px; }
+}
+@media print { .rf-voice, .rf-pre { break-inside: avoid; } }

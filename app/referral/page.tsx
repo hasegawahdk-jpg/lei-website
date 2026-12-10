@@ -170,8 +170,14 @@ export default function ReferralPage() {
         <div className="in">
           <p className="rf-name">
             <small>掲載企業を先行募集中<i>2027年1Qに正式公開予定</i></small>
-            <img className="rf-brand" src="/referral/referral-gate.svg" alt={SERVICE_NAME} width={289} height={76} />
+            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
+          <nav className="rf-nav" aria-label="ページ内の案内">
+            <a href="#how">しくみ</a>
+            <a href="#types">紹介料の型</a>
+            <a href="#cases">掲載イメージ</a>
+            <a className="x" href="/referral/partner">紹介パートナーの方へ</a>
+          </nav>
           <a className="btn" href="#contact">掲載を相談する</a>
         </div>
       </header>
@@ -194,7 +200,7 @@ export default function ReferralPage() {
               </p>
               <p className="rf-won"><Icon name="bld" /><span><a href="https://cloudcut.lei-inc.jp/" target="_blank" rel="noopener noreferrer">CloudCut</a> の取引先など、<b>すでに<i className="num">15</i>社以上が掲載決定</b></span></p>
               <p className="rf-cta">
-                <a className="btn" href="#contact">掲載を相談する</a>
+                <a className="btn" href="#contact"><span className="tag">相談は無料</span>掲載を相談する</a>
               </p>
             </div>
 
