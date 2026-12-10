@@ -5,7 +5,7 @@ import '../referral.css';
 
 // 掲載企業の問い合わせフォームだけの短いページ。配布用の1枚（掲載企業向け）の QR の行き先。
 // くわしい案内は /referral。検索には出さない。
-const SERVICE_NAME = '法人サービス向け LTV成果報酬型リファラル営業プラットフォーム';
+const SERVICE_NAME = 'Referral Gate';
 const TITLE = `掲載のお問い合わせ｜${SERVICE_NAME}`;
 const DESCRIPTION = '法人向けサービスの掲載のお問い合わせフォームです。先行募集中にご応募の企業は、毎月の掲載料金が当面無料です。';
 
@@ -25,7 +25,7 @@ export default function ReferralApplyPage() {
         <div className="in">
           <p className="rf-name">
             <small>掲載企業を先行募集中<i>2027年1Qに正式公開予定</i></small>
-            {SERVICE_NAME}
+            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
           <a className="btn ghost" href="/referral">サービスの案内を見る</a>
         </div>

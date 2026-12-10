@@ -8,7 +8,7 @@ import '../referral.css';
 // 見出し → ①紹介の流れと紹介料を受け取る時点 → ②紹介料の型3つ → ③登録の進め方と紹介できる相手 → もとになった制度（CloudCut）→ 登録フォーム。
 // 書かないこと: 紹介パートナーの人数／運営の手数料／紹介料の支払いの通り道／計測の会社の名前。載せてよい社名は CloudCut だけ。金額はすべて見本。
 // 検索には出さない。
-const SERVICE_NAME = '法人サービス向け LTV成果報酬型リファラル営業プラットフォーム';
+const SERVICE_NAME = 'Referral Gate';
 const TITLE = `紹介パートナーのご案内｜${SERVICE_NAME}`;
 const DESCRIPTION =
   '経営層とのつながりを、法人向けサービスの紹介に。役目は引き合わせまで。成約したときから紹介料を受け取れます。登録は審査制です。';
@@ -29,7 +29,7 @@ export default function ReferralPartnerPage() {
         <div className="in">
           <p className="rf-name">
             <small>紹介パートナー向けのご案内<i>2027年1Qに正式公開予定</i></small>
-            {SERVICE_NAME}
+            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
           <a className="btn" href="#contact">紹介パートナー登録を申請する</a>
         </div>

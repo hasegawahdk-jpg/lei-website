@@ -4,12 +4,12 @@ import { ICONS, Icon } from '@/components/referral/parts';
 import './referral.css';
 
 // 掲載する企業向けの営業ページ（1枚）。新しいドメインを取るまでの仮置きで、取得後はそちらへ転送する。
-// サービス名は仮（正式名は未定）。メールのリンクから来た人だけが見る前提なので、検索には出さない（サイトマップにも入れない）。
+// サービス名は Referral Gate（2026-12-10 決定）。ロゴは ~/Projects/ReferralPartners/brand/ が元。メールのリンクから来た人だけが見る前提なので、検索には出さない（サイトマップにも入れない）。
 // 文章は最小限にして、流れ図・ポジショニングマップ・掲載カードの「絵」で伝える。社名・金額はすべて見本。
 // 構成と言葉は、配布用の1枚（referral-company-v1.pdf・2026-12-07）にそろえる:
 // 見出し → ①紹介の流れと費用がかかる時点 → 特徴4つ → ②ほかの紹介サービスとの違い → 払い方3つ → 掲載の見本 → 起案理由（CloudCut）。
 // 呼び名は「紹介パートナー」「毎月の掲載料金」に統一する。
-const SERVICE_NAME = '法人サービス向け LTV成果報酬型リファラル営業プラットフォーム';
+const SERVICE_NAME = 'Referral Gate';
 const TITLE = `サービス掲載のご案内｜${SERVICE_NAME}`;
 const DESCRIPTION =
   '経営層とつながりのある紹介パートナーが、貴社の法人向けサービスを紹介します。費用は成約してから。先行募集中にご応募の企業は、毎月の掲載料金が当面無料です。';
@@ -170,7 +170,7 @@ export default function ReferralPage() {
         <div className="in">
           <p className="rf-name">
             <small>掲載企業を先行募集中<i>2027年1Qに正式公開予定</i></small>
-            {SERVICE_NAME}
+            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
           <a className="btn" href="#contact">掲載を相談する</a>
         </div>

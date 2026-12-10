@@ -764,3 +764,7 @@
 .rf-form > *, .rf-form .row2 > *, .rf-form .links > * { min-width: 0; }
 .rf-form input, .rf-form textarea { max-width: 100%; }
 @media (max-width: 360px) { .rf-form .btn { white-space: normal; padding-left: 12px; padding-right: 12px; font-size: 15px; } }
+
+/* 2026-12-10 サービス名を Referral Gate のロゴに（白の版・元は ReferralPartners/brand/logo） */
+.rf-brand { display: block; height: 32px; width: auto; margin-top: 3px; }
+@media (max-width: 640px) { .rf-brand { height: 24px; } }
