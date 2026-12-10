@@ -170,7 +170,7 @@ export default function ReferralPage() {
         <div className="in">
           <p className="rf-name">
             <small>掲載企業を先行募集中<i>2027年1Qに正式公開予定</i></small>
-            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
+            <img className="rf-brand" src="/referral/referral-gate.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
           <a className="btn" href="#contact">掲載を相談する</a>
         </div>

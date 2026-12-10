@@ -29,7 +29,7 @@ export default function ReferralPartnerPage() {
         <div className="in">
           <p className="rf-name">
             <small>紹介パートナー向けのご案内<i>2027年1Qに正式公開予定</i></small>
-            <img className="rf-brand" src="/referral/referral-gate-white.svg" alt={SERVICE_NAME} width={289} height={76} />
+            <img className="rf-brand" src="/referral/referral-gate.svg" alt={SERVICE_NAME} width={289} height={76} />
           </p>
           <a className="btn" href="#contact">紹介パートナー登録を申請する</a>
         </div>

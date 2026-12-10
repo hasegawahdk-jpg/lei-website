@@ -179,7 +179,7 @@
 .rf-form label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; }
 .rf-form label em { font-style: normal; font-size: 11px; font-weight: 800; color: #b91c1c; margin-left: 6px; }
 .rf-form label i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--faint); margin-left: 6px; }
-.rf-form input, .rf-form textarea { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--paper); border: 1.5px solid #c9d3e5; border-radius: 10px; padding: 10px 12px; }
+.rf-form input, .rf-form textarea { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--paper); border: 1.5px solid #D9D4C7; border-radius: 10px; padding: 10px 12px; }
 .rf-form textarea { min-height: 72px; resize: vertical; }
 .rf-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rf-form .btn { width: 100%; }
@@ -626,7 +626,7 @@
 /* ===== 2026-12-07 申し込みページ（/referral/apply）と紹介パートナー向けページ（/referral/partner） ===== */
 .rf-form .links { display: grid; gap: 8px; }
 .rf-form .nt { font-size: 12.5px; color: var(--dim); line-height: 1.6; background: var(--soft); border-radius: 10px; padding: 9px 12px; }
-.rf-form input::placeholder, .rf-form textarea::placeholder { color: #9aa6ba; font-size: 14px; }
+.rf-form input::placeholder, .rf-form textarea::placeholder { color: #A8A291; font-size: 14px; }
 .rf-head .btn.ghost { background: transparent; border: 1.5px solid var(--navy-line); color: #fff; }
 .rf-contact h1 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; line-height: 1.3; }
 .rf section.rf-solo { padding: 44px 0 56px; min-height: 72vh; background: radial-gradient(circle at 85% 0, #2E5643 0, transparent 55%), var(--navy); }
@@ -771,3 +771,32 @@
 
 /* トンマナ A: 見出しは明朝（Shippori Mincho・layout.tsx で読み込む） */
 .rf :where(h1, h2) { font-family: var(--font-mincho), 'Hiragino Mincho ProN', serif; letter-spacing: .02em; }
+
+/* ===== 2026-12-11 軽いタッチ: 上の帯と最初の画面（ヒーロー・申し込みページ）を生成りの明るい地に。
+   深緑は文字・ボタン・印にだけ使う。下の「紹介の流れ」の濃いカードと、最後の申し込み欄はそのまま ===== */
+.rf-head { background: rgba(251,248,241,.94); color: var(--fg); border-bottom: 1px solid var(--border); -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px); }
+.rf-name small { color: var(--green-ink); }
+.rf-name small i { color: var(--faint); border-left-color: var(--border); }
+.rf-head .btn.ghost { border-color: var(--border); color: var(--fg); }
+.rf-hero, .rf section.rf-solo { background: radial-gradient(circle at 88% 8%, #E6EEE3 0, transparent 48%), linear-gradient(180deg, #FBF8F1 0%, #F5F0E4 100%); color: var(--fg); }
+.rf-ey { color: var(--green-ink); }
+.rf-hero h1, .rf-contact.rf-solo h1 { color: var(--navy); }
+.rf-hero h1 .pre { color: var(--dim); }
+.rf-hero h1 .pre em { color: var(--navy); background: rgba(31,61,47,.07); }
+.rf-hero h1 .main b { color: var(--green); }
+.rf-lead, .rf-contact.rf-solo .lead { color: var(--dim); }
+.rf-pts li { background: #fff; border-color: var(--border); }
+.rf-pts svg, .rf-solo .rf-ck svg { color: var(--green); }
+.rf-offer { border-color: var(--green-line); background: #fff; }
+.rf-offer svg, .rf-offer b { color: var(--green-ink); }
+.rf-won { color: var(--dim); }
+.rf-won b, .rf-won a { color: var(--fg); }
+.rf-won svg, .rf-won i { color: var(--green); }
+.rf-won a { text-decoration-color: var(--green-line); }
+.rf-won a:hover { color: var(--green-ink); }
+.rf-hero .rf-tag { color: var(--navy); }
+.rf-mer .m { border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(31,61,47,.05), 0 12px 32px rgba(31,61,47,.09); }
+.rf-mer .m2 { border: 2px solid var(--green-line); }
+.rf-mer .rf-shot-n { color: var(--faint); }
+.rf-solo .rf-back a { color: var(--green-ink); }
+.rf-solo .rf-form { box-shadow: 0 1px 2px rgba(31,61,47,.05), 0 16px 40px rgba(31,61,47,.10); border: 1px solid var(--border); }
