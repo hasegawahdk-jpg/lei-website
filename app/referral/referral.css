@@ -916,5 +916,70 @@
 .rf-hero .rf-cta .go { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--green); transition: transform .15s ease; }
 .rf-hero .rf-cta .btn:hover .go { transform: translateX(3px); }
 .rf-hero .rf-cta .tag { font-size: 12.5px; padding: 5px 14px; top: -13px; left: 36px; transform: none; }
-@media (max-width: 480px) { .rf-hero .rf-cta .btn { min-width: 0; font-size: 18px; padding: 12px 12px 12px 28px; } }
+@media (max-width: 480px) { .rf-hero .rf-cta .btn { min-width: 0; max-width: 100%; font-size: 17px; letter-spacing: .03em; gap: 14px; padding: 11px 11px 11px 24px; } .rf-hero .rf-cta .tag { left: 24px; } }
 .rf-voice + .rf-feat { margin-top: 36px; }
+
+/* ===== 2026-12-11 アニメーション（読む順番と、積み上がる感じを見せる。控えめに） ===== */
+/* 棒グラフ：色を ::before に移して、下から伸ばせるように */
+.rf .up span { background: none; }
+.rf .up span::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #B7D3B0, var(--green)); transform-origin: bottom; z-index: 0; }
+.rf .up span b, .rf .up span small { z-index: 1; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes rf-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes rf-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes rf-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Hero：上から順に */
+  .rf-hero .in > div:first-child > * { animation: rf-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  .rf-hero .in > div:first-child > :nth-child(1) { animation-delay: .05s; }
+  .rf-hero .in > div:first-child > :nth-child(2) { animation-delay: .15s; }
+  .rf-hero .in > div:first-child > :nth-child(3) { animation-delay: .35s; }
+  .rf-hero .in > div:first-child > :nth-child(4) { animation-delay: .45s; }
+  .rf-hero .in > div:first-child > :nth-child(5) { animation-delay: .55s; }
+  .rf-hero .rf-mer .m { animation: rf-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  .rf-hero .rf-mer .m1 { animation-delay: .5s; }
+  .rf-hero .rf-mer .m2 { animation-delay: .65s; }
+  .rf-hero .up span::before { animation: rf-grow .8s cubic-bezier(.2,.7,.2,1) both; }
+  .rf-hero .up span b { animation: rf-fade .4s ease both; }
+  .rf-hero .up span:nth-of-type(1)::before { animation-delay: .9s; }  .rf-hero .up span:nth-of-type(1) b { animation-delay: 1.4s; }
+  .rf-hero .up span:nth-of-type(2)::before { animation-delay: 1.05s; } .rf-hero .up span:nth-of-type(2) b { animation-delay: 1.55s; }
+  .rf-hero .up span:nth-of-type(3)::before { animation-delay: 1.2s; }  .rf-hero .up span:nth-of-type(3) b { animation-delay: 1.7s; }
+  .rf-hero .up em { animation: rf-fade .4s ease 1.8s both; }
+
+  /* 画面に入ったら、軽く浮き上がる（JS が rf-anim を付けたときだけ隠す） */
+  .rf-anim :is(main section .rf-sh, .rf-flc, .rf-voice, .rf-pre, .rf-feat > li, .rf-pm, .rf-x, .rf-g3 > *, .rf-steps > li, .rf-rl > li, .rf-scs, .rf-whyc, .rf-smpl, .rf-faq > div, .rf-for):not(.is-in) { opacity: 0; transform: translateY(18px); }
+  .rf-anim :is(main section .rf-sh, .rf-flc, .rf-voice, .rf-pre, .rf-feat > li, .rf-pm, .rf-x, .rf-g3 > *, .rf-steps > li, .rf-rl > li, .rf-scs, .rf-whyc, .rf-smpl, .rf-faq > div, .rf-for) { transition: opacity .65s ease var(--rf-d, 0ms), transform .65s cubic-bezier(.2,.7,.2,1) var(--rf-d, 0ms); }
+
+  /* 紹介の流れ：STEP 1 → 5 の順に */
+  .rf-anim .rf-flc:not(.is-in) .rf-fl > :not(.ln) { opacity: 0; transform: translateY(8px); }
+  .rf-anim .rf-flc .rf-fl > :not(.ln) { transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .rf-anim .rf-flc .rf-fl > .s1 { transition-delay: .25s; }
+  .rf-anim .rf-flc .rf-fl > .e1 { transition-delay: .4s; }
+  .rf-anim .rf-flc .rf-fl > .s2 { transition-delay: .5s; }
+  .rf-anim .rf-flc .rf-fl > .s3 { transition-delay: .65s; }
+  .rf-anim .rf-flc .rf-fl > .e2 { transition-delay: .8s; }
+  .rf-anim .rf-flc .rf-fl > .s4 { transition-delay: .9s; }
+  .rf-anim .rf-flc .rf-fl > .fee0 { transition-delay: 1s; }
+  .rf-anim .rf-flc .rf-fl > .s5 { transition-delay: 1.15s; }
+  .rf-anim .rf-flc .rf-fl > :is(.s6, .fee1) { transition-delay: 1.3s; }
+  .rf-anim .rf-flc .rf-fl > :is(.t1, .t2) { transition-delay: 1.45s; }
+  .rf-anim .rf-flc .rf-fl > .fee2 { transition-delay: 1.55s; }
+
+  /* 紹介料の型などの棒グラフ：画面に入ったら下から伸びる */
+  .rf-anim main section .up:not(.is-in) span::before { transform: scaleY(0); }
+  .rf-anim main section .up:not(.is-in) :is(span b, em) { opacity: 0; }
+  .rf-anim main section .up span::before { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rf-anim main section .up :is(span b, em) { transition: opacity .4s ease; }
+  .rf-anim main section .up span:nth-of-type(2)::before { transition-delay: .12s; }
+  .rf-anim main section .up span:nth-of-type(3)::before { transition-delay: .24s; }
+  .rf-anim main section .up span:nth-of-type(4)::before { transition-delay: .36s; }
+  .rf-anim main section .up span:nth-of-type(1) b { transition-delay: .5s; }
+  .rf-anim main section .up span:nth-of-type(2) b { transition-delay: .62s; }
+  .rf-anim main section .up span:nth-of-type(3) b { transition-delay: .74s; }
+  .rf-anim main section .up span:nth-of-type(4) b { transition-delay: .86s; }
+  .rf-anim main section .up em { transition-delay: .95s; }
+
+  /* ボタン：乗せたら少し浮く（既存）に加えて、押せる感じを */
+  .rf .btn:active { transform: translateY(1px); }
+}

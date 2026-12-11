@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ReferralForm from '@/components/referral/inquiry-form';
 import { ICONS, Icon } from '@/components/referral/parts';
+import { Motion } from '@/components/referral/motion';
 import './referral.css';
 
 // 掲載する企業向けの営業ページ（1枚）。新しいドメインを取るまでの仮置きで、取得後はそちらへ転送する。
@@ -166,6 +167,7 @@ function SampleCard({ s }: { s: Sample }) {
 export default function ReferralPage() {
   return (
     <div className="rf">
+      <Motion />
       <header className="rf-head">
         <div className="in">
           <p className="rf-name">

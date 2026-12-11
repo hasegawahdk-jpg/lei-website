@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ReferralForm from '@/components/referral/inquiry-form';
 import { Icon } from '@/components/referral/parts';
+import { Motion } from '@/components/referral/motion';
 import '../referral.css';
 
 // 掲載企業の問い合わせフォームだけの短いページ。配布用の1枚（掲載企業向け）の QR の行き先。
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function ReferralApplyPage() {
   return (
     <div className="rf">
+      <Motion />
       <header className="rf-head">
         <div className="in">
           <p className="rf-name">
