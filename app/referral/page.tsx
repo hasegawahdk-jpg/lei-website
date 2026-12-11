@@ -260,6 +260,25 @@ export default function ReferralPage() {
               </div>
             </div>
 
+            {/* 紹介の会話の例（実在の声ではない。見本と明記）。パートナー向けページと同じ場面を、貴社の側から */}
+            <div className="rf-voice">
+              <p className="rf-voice-h"><u>例</u>紹介は、こんな会話から始まります</p>
+              <ul>
+                <li>
+                  <span className="who"><Icon name="user" /><b>紹介<br />パートナー</b></span>
+                  <p>経費の見直しで困っていると言っていましたよね。合いそうなサービスがあるので、話だけ聞いてみませんか。</p>
+                </li>
+                <li>
+                  <span className="who"><Icon name="users" /><b>知り合いの<br />経営者</b></span>
+                  <p>ちょうど探していたところです。来週なら時間が取れます。</p>
+                </li>
+                <li className="me">
+                  <span className="who"><Icon name="bld" /><b>貴社</b></span>
+                  <p>ご紹介ありがとうございます。ここから先の説明と提案は、私たちが行います。</p>
+                </li>
+              </ul>
+            </div>
+
             <ul className="rf-feat">
               <li><span className="ic"><Icon name="list" /></span><small>毎月の掲載料金</small><b>当面無料</b><p>先行募集中にご応募の企業</p></li>
               <li><span className="ic"><Icon name="users" /></span><small>紹介パートナー</small><b>経営層とつながる層</b><p>登録は審査制。組む相手は選べる</p></li>
