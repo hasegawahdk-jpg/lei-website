@@ -236,7 +236,7 @@ export default function ReferralPage() {
         <section className="tint" id="how">
           <div className="in">
             <div className="rf-sh">
-              <h2>紹介の流れと、費用がかかる時点</h2>
+              <h2>紹介の流れ</h2>
             </div>
             <div className="rf-flc">
               <div className="rf-fl">
@@ -273,7 +273,7 @@ export default function ReferralPage() {
         <section id="map">
           <div className="in">
             <div className="rf-sh">
-              <h2>ほかの紹介サービスとの違い</h2>
+              <h2>他社の紹介サービスとの違い</h2>
               <p>ポジショニングマップ（各型の位置は当社の整理です <sup>※2</sup>）</p>
             </div>
             <div className="rf-pmw">
@@ -303,7 +303,7 @@ export default function ReferralPage() {
               <p className="rf-pmh" aria-hidden="true">← 図は横に動かせます →</p>
               <ul className="rf-pmp">
                 <li><span className="ic"><Icon name="yen" /></span><div><b>商談だけでは0円</b><p>成約してから費用が発生</p></div></li>
-                <li><span className="ic"><Icon name="shield" /></span><div><b>すぐ解約されても無駄がない</b><p>払うのは契約が続いた分だけ</p></div></li>
+                <li><span className="ic"><Icon name="shield" /></span><div><b>即解約でも無駄がない</b><p>払うのは契約が続いた分だけ</p></div></li>
                 <li><span className="ic"><Icon name="clock" /></span><div><b>判断が早い</b><p>経営層と直接話せる</p></div></li>
               </ul>
             </div>
@@ -418,7 +418,7 @@ export default function ReferralPage() {
               </div>
               <div>
                 <dt>どんな人が紹介する？</dt>
-                <dd>経営層とつながりのある紹介パートナーです。<b>CloudCut ですでに活動中の紹介パートナーを土台に</b>、審査のうえ登録します。組む相手は貴社が選べます。</dd>
+                <dd>経営層とつながりのある紹介パートナーです。<b>CloudCut ですでに活動中の紹介パートナーを土台に</b>、審査後登録します。組む相手は貴社が選べます。</dd>
               </div>
               <div>
                 <dt>成果はどう数える？</dt>

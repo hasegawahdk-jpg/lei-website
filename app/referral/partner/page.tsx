@@ -45,20 +45,20 @@ export default function ReferralPartnerPage() {
         <div className="rf-hero">
           <div className="in">
             <div>
-              <p className="rf-ey">経営層とつながる紹介パートナーの方へ</p>
+              <p className="rf-ey"><span className="rf-launch">2027年1月 公開予定</span>経営層とつながる紹介パートナーの方へ</p>
               <h1>
-                <span className="pre"><em>経営層とのつながり</em>を、<wbr />法人向けサービスの紹介に。</span>
-                <span className="main fit"><b>成約したとき</b>から紹介料。</span>
+                <span className="pre">知人の<em>経営層</em>へサービスをつなぎ<br />
+                  <em>成約・LTVベース</em>で紹介料を受け取る</span>
+                <span className="main name">{SERVICE_NAME}</span>
               </h1>
-              <p className="rf-lead">役目は引き合わせまで。提案・見積・契約は、掲載企業が行います。</p>
-              <p className="rf-offer">
+              <p className="rf-cta">
+                <a className="btn" href="#contact"><span className="tag">かんたん3分・無料</span>紹介パートナー登録を申請する<span className="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a>
+              </p>
+              <p className="rf-offer rf-offer-after">
                 <Icon name="chk" />
                 <span><i className="ib">契約が続く間、</i><i className="ib"><b>紹介料が毎月続く案件</b>もあります</i></span>
               </p>
               <p className="rf-won"><Icon name="users" /><span><a href="https://cloudcut.lei-inc.jp/partner" target="_blank" rel="noopener noreferrer">CloudCut の紹介パートナー</a>など、<b>すでに<i className="txt">数十名</i>が事前登録済み</b></span></p>
-              <p className="rf-cta">
-                <a className="btn" href="#contact"><span className="tag">かんたん3分・無料</span>紹介パートナー登録を申請する</a>
-              </p>
             </div>
 
             {/* メリットは2つ：紹介するだけ／成約したら契約が続く間ずっと。金額は説明用の見本 */}
@@ -95,7 +95,7 @@ export default function ReferralPartnerPage() {
         <section className="tint" id="how">
           <div className="in">
             <div className="rf-sh">
-              <h2>紹介の流れと、紹介料を受け取る時点</h2>
+              <h2>紹介の流れ</h2>
             </div>
             <div className="rf-flc">
               <div className="rf-fl pt">
