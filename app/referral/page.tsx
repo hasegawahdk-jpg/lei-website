@@ -169,7 +169,7 @@ export default function ReferralPage() {
       <header className="rf-head">
         <div className="in">
           <p className="rf-name">
-            <img className="rf-brand" src="/referral/referral-gate-header-white.svg" alt={SERVICE_NAME} width={330} height={47} />
+            <img className="rf-brand" src="/referral/referral-gate-header-white.svg" alt={SERVICE_NAME} width={340} height={56} />
             <span className="rf-for">掲載企業向け</span>
           </p>
           <nav className="rf-nav" aria-label="ページ内の案内">

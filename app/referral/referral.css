@@ -893,11 +893,11 @@
 
 /* ===== 2026-12-11 帯のロゴを「門は小さめ・文字は大きく」の帯用の組み方に。説明文は小さな札だけ（スマホでは隠す） ===== */
 .rf-name { display: flex; align-items: center; gap: 14px; }
-.rf-name .rf-brand { height: 23px; margin-top: 0; }
+.rf-name .rf-brand { height: 27px; margin-top: 0; }
 .rf-for { font-size: 11.5px; font-weight: 800; color: var(--navy); background: #A9C2A4; border-radius: 999px; padding: 3px 10px; white-space: nowrap; line-height: 1.5; }
 .rf-head .in { min-height: 64px; }
 @media (max-width: 640px) {
-  .rf-name .rf-brand { height: 18px; }
+  .rf-name .rf-brand { height: 21px; }
   .rf-for { display: none; }
   .rf-head .in { min-height: 56px; }
 }
