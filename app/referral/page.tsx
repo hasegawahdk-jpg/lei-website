@@ -186,22 +186,20 @@ export default function ReferralPage() {
         <div className="rf-hero">
           <div className="in">
             <div>
-              <p className="rf-ey">法人向けサービスを提供する会社さまへ</p>
+              <p className="rf-ey"><span className="rf-launch">2027年1月 公開予定</span>法人向けサービスを提供する会社さまへ</p>
               <h1>
-                <span className="pre"><em>法人向けサービス</em>を、<wbr />経営層への紹介で広げる。</span>
-                <span className="main"><b>成約してから</b>の費用で。</span>
+                <span className="pre">紹介パートナーが<em>経営層</em>へとつなぎ<br />
+                  <em>成約・LTVベース</em>で費用が発生する</span>
+                <span className="main name">{SERVICE_NAME}</span>
               </h1>
-              <p className="rf-lead">
-                経営層とつながりのある紹介パートナーが、貴社の法人向けサービスを紹介します。
+              <p className="rf-cta">
+                <a className="btn" href="#contact"><span className="tag">相談は無料</span>掲載を相談する<span className="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a>
               </p>
-              <p className="rf-offer">
+              <p className="rf-offer rf-offer-after">
                 <Icon name="chk" />
                 <span>先行募集中にご応募の企業は、<b>毎月の掲載料金が当面無料</b></span>
               </p>
               <p className="rf-won"><Icon name="bld" /><span><a href="https://cloudcut.lei-inc.jp/" target="_blank" rel="noopener noreferrer">CloudCut</a> の取引先など、<b>すでに<i className="num">15</i>社以上が掲載決定</b></span></p>
-              <p className="rf-cta">
-                <a className="btn" href="#contact"><span className="tag">相談は無料</span>掲載を相談する</a>
-              </p>
             </div>
 
             {/* メリットは2つ：紹介で経営層に届く／費用は成約してから */}
