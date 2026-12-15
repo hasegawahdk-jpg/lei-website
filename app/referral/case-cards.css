@@ -1,0 +1,51 @@
+/* 掲載イメージのカード（紹介できる案件の一覧と同じ形）。4つの段を subgrid で横の列とそろえる */
+.rf-cc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rf-cc > li { --c: var(--green); --cs: var(--green-soft); min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: var(--radius); box-shadow: var(--shadow); }
+.rf-cc svg.i { width: 14px; height: 14px; }
+.rf-cc .hd { padding: 16px 16px 12px; }
+.rf-cc .lg { display: flex; align-items: center; height: 32px; }
+.rf-cc .lg img { display: block; height: 26px; width: auto; }
+.rf-cc .lg.dm { gap: 7px; font-size: 19px; font-weight: 800; font-style: italic; letter-spacing: -.02em; color: var(--fg); white-space: nowrap; }
+.rf-cc .lg.dm svg { width: 26px; height: 26px; fill: #f97316; flex: none; }
+.rf-cc .lg.dm svg .w { fill: #fff; }
+.rf-cc .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.rf-cc .tags span { font-size: 11.5px; font-weight: 800; color: var(--dim); background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.rf-cc .tags .cat { display: inline-flex; align-items: center; gap: 4px; color: var(--c); background: var(--cs); border-color: transparent; }
+.rf-cc .tags .cat svg.i { width: 12px; height: 12px; }
+.rf-cc h3 { margin-top: 8px; font-size: 16px; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+.rf-cc .bub { position: relative; margin: 0 16px 12px; background: var(--soft); border-radius: 14px; padding: 10px 12px; }
+.rf-cc .bub::before { content: ''; position: absolute; top: -7px; left: 22px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--soft); }
+.rf-cc .bub small { display: block; font-size: 11px; font-weight: 800; color: var(--c); }
+.rf-cc .bub b { display: block; font-size: 13.5px; line-height: 1.5; }
+.rf-cc .roles { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.rf-cc .roles span { font-size: 11.5px; font-weight: 800; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 0 9px; }
+.rf-cc .money { display: flex; flex-direction: column; justify-content: space-between; margin: 0 16px; background: var(--navy); color: #fff; border-radius: 14px; padding: 12px 14px; }
+.rf-cc .av { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rf-cc .av small { font-size: 11.5px; font-weight: 700; color: var(--navy-dim); white-space: nowrap; }
+.rf-cc .av em { font-style: normal; font-size: 10px; font-weight: 800; color: #8A6A00; background: #FFF0B3; border-radius: 4px; padding: 0 5px; margin-left: 5px; }
+.rf-cc .av b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+.rf-cc .pc { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--navy-line); font-size: 12px; font-weight: 700; color: var(--navy-dim); }
+.rf-cc .pc > span:first-child { white-space: nowrap; }
+.rf-cc .pc b { font-size: 18px; color: var(--green-on-navy); }
+.rf-cc .kd { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--green-on-navy); border-radius: 999px; padding: 2px 10px 2px 7px; white-space: nowrap; }
+.rf-cc .kd.once { background: #fff; }
+.rf-cc .kd svg.i { width: 12px; height: 12px; }
+.rf-cc .wh { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding: 12px 16px 14px; font-size: 12px; font-weight: 700; color: var(--faint); }
+.rf-cc .wh span { display: flex; align-items: center; gap: 4px; }
+.rf-cc .wh b { font-size: 13px; color: var(--fg); white-space: nowrap; }
+@media (max-width: 900px) {
+  .rf-cc { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+}
+@media print {
+  .rf-cc { gap: 3mm; }
+  .rf-cc > li { box-shadow: none; border-width: 1px; border-top-width: 2px; border-radius: 8px; }
+  .rf-cc .hd { padding: 2.5mm 2.5mm 2mm; }
+  .rf-cc .lg { height: 6mm; } .rf-cc .lg img { height: 4.5mm; } .rf-cc .lg.dm { font-size: 9pt; } .rf-cc .lg.dm svg { width: 4.5mm; height: 4.5mm; }
+  .rf-cc .tags span { font-size: 6pt; padding: 0 4px; }
+  .rf-cc h3 { font-size: 8pt; margin-top: 1mm; }
+  .rf-cc .bub, .rf-cc .money { margin-left: 2.5mm; margin-right: 2.5mm; padding: 1.5mm 2mm; border-radius: 6px; }
+  .rf-cc .bub small, .rf-cc .roles span { font-size: 6pt; } .rf-cc .bub b { font-size: 7pt; }
+  .rf-cc .av small, .rf-cc .pc, .rf-cc .kd { font-size: 6pt; } .rf-cc .av b { font-size: 13pt; } .rf-cc .pc b { font-size: 9pt; }
+  .rf-cc .wh { padding: 1.5mm 2.5mm 2mm; font-size: 6pt; } .rf-cc .wh b { font-size: 7pt; }
+  .rf-cc > li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

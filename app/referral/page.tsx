@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import ReferralForm from '@/components/referral/inquiry-form';
-import { ICONS, Icon } from '@/components/referral/parts';
+import { Icon } from '@/components/referral/parts';
 import { Motion } from '@/components/referral/motion';
+import CaseCards from './case-cards';
 import './referral.css';
 
 // 掲載する企業向けの営業ページ（1枚）。新しいドメインを取るまでの仮置きで、取得後はそちらへ転送する。
@@ -23,146 +24,6 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', url: '/referral', siteName: '株式会社LEI', locale: 'ja_JP', title: TITLE, description: DESCRIPTION },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
-
-// 掲載カードの見本3枚（紹介パートナーが見る一覧のイメージ）。実在の会社・条件は載せない。
-// 紹介料の型（契約中ずっと／1回だけ／12か月まで）と金額は、下の「紹介料の型」の見本と同じ数字にそろえる。
-type Sample = {
-  co: string;
-  who: string;
-  title: string;
-  tags: string[];
-  target: string;
-  roles: string[];
-  pts: { icon: keyof typeof ICONS; a: string; b: string }[];
-  type: string;
-  anon?: boolean; // 社名非公開で載せる見本
-  logo?: { mark: 'a' | 'c'; name: string }; // 架空のロゴ（実在の会社ではない）
-  once?: boolean;
-  base: string;
-  rate: string;
-  exIf: string;
-  exAmt: string;
-  lead: string;
-};
-
-const SAMPLES: Sample[] = [
-  {
-    co: 'A社',
-    logo: { mark: 'a', name: 'SampleDesk' },
-    who: '審査を通った全員',
-    title: '問い合わせの一次対応を、AIで自動化する',
-    tags: ['問い合わせ対応AI', '通販', 'サービス業'],
-    target: '従業員100名以上で、問い合わせ窓口のある会社',
-    roles: ['経営者', '窓口の責任者'],
-    pts: [
-      { icon: 'chat', a: '一次対応を', b: 'AIに任せる' },
-      { icon: 'clock', a: '夜間・休日も', b: '止まらない' },
-      { icon: 'user', a: '担当者は', b: '難しい件に集中' },
-    ],
-    type: '契約中ずっと',
-    base: '利用料に対して',
-    rate: '20%',
-    exIf: '月30万円の利用なら',
-    exAmt: '毎月 6万円',
-    lead: '約1か月',
-  },
-  {
-    co: 'B社',
-    anon: true,
-    who: '審査を通った全員',
-    title: '役員退職金の設計と準備を、専門の担当に任せられる',
-    tags: ['役員退職金', 'オーナー企業', '業種を問わず'],
-    target: '退任や事業承継を数年内に控える会社',
-    roles: ['オーナー経営者'],
-    pts: [
-      { icon: 'cal', a: '退職金を', b: '計画的に準備' },
-      { icon: 'pen', a: '設計から', b: '任せられる' },
-      { icon: 'chat', a: '承継の前に', b: '相談できる' },
-    ],
-    type: '1回だけ',
-    once: true,
-    base: '契約額に対して',
-    rate: '10%',
-    exIf: '500万円の契約なら',
-    exAmt: '50万円',
-    lead: '約1か月',
-  },
-  {
-    co: 'C社',
-    logo: { mark: 'c', name: 'SampleHire' },
-    who: '掲載企業が選んだ方',
-    title: '求人の応募から面接までを、1つの画面で管理する',
-    tags: ['採用管理クラウド', '中小企業', '業種を問わず'],
-    target: '採用の担当者が少ない、従業員30名以上の会社',
-    roles: ['社長', '人事の責任者'],
-    pts: [
-      { icon: 'doc', a: '応募者を', b: '1か所に集める' },
-      { icon: 'cal', a: '面接の日程を', b: '自動で調整' },
-      { icon: 'mon', a: '進み具合が', b: 'ひと目で分かる' },
-    ],
-    type: '12か月まで',
-    base: '利用料に対して',
-    rate: '20%',
-    exIf: '月10万円の利用なら',
-    exAmt: '毎月 2万円',
-    lead: '約2か月',
-  },
-];
-
-function SampleCard({ s }: { s: Sample }) {
-  return (
-    <li className="rf-sc">
-      <div className="rf-sc-h">
-        {s.anon ? (
-          <span className="rf-sc-logo anon"><Icon name="shield" />社名非公開</span>
-        ) : (
-          s.logo ? (
-            <span className={`rf-sc-logo dm ${s.logo.mark}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {s.logo.mark === 'a' ? (
-                  <><rect x="2" y="3" width="20" height="15" rx="5" /><path d="M8 18v4l5-4" /><circle cx="8.500" cy="10.500" r="1.400" className="w" /><circle cx="12" cy="10.500" r="1.400" className="w" /><circle cx="15.500" cy="10.500" r="1.400" className="w" /></>
-                ) : (
-                  <><circle cx="12" cy="12" r="10" /><circle cx="12" cy="9.500" r="3.200" className="w" /><path d="M5.800 18.500a6.500 6.500 0 0 1 12.400 0" className="w" /></>
-                )}
-              </svg>
-              {s.logo.name}
-            </span>
-          ) : (
-            <span className="rf-sc-logo">{s.co}<small>ロゴ</small></span>
-          )
-        )}
-        <span className="rf-sc-who"><small><Icon name="doc" />応募できる人</small>{s.who}</span>
-      </div>
-      <h3>{s.title}</h3>
-      <p className="rf-sc-tags">
-        {s.tags.map((t, n) => (
-          <span key={t} className={n === 0 ? 'main' : undefined}>{t}</span>
-        ))}
-      </p>
-      <div className="rf-sc-to">
-        <span className="av"><Icon name="user" /></span>
-        <div>
-          <small>紹介相手</small>
-          <b>{s.target}</b>
-          <p>{s.roles.map((r) => <span key={r}>{r}</span>)}</p>
-        </div>
-      </div>
-      <ul className="rf-sc-pts">
-        {s.pts.map((pt) => (
-          <li key={pt.a}><span><Icon name={pt.icon} /></span><small>{pt.a}</small><b>{pt.b}</b></li>
-        ))}
-      </ul>
-      <div className="rf-sc-fee">
-        <p className="t"><span><Icon name="yen" />紹介料</span><em className={s.once ? 'once' : undefined}>{s.type}</em></p>
-        <div className="r">
-          <p className="pct"><small>{s.base}</small><b className="num">{s.rate}</b></p>
-          <p className="ex"><span><i>例</i>{s.exIf}</span><b className="num">{s.exAmt}</b></p>
-        </div>
-        <p className="ld"><span><Icon name="cal" />契約成立の目安</span><b>{s.lead}</b></p>
-      </div>
-    </li>
-  );
-}
 
 export default function ReferralPage() {
   return (
@@ -369,18 +230,16 @@ export default function ReferralPage() {
           </div>
         </section>
 
-        {/* 掲載イメージ（見本3枚）。点線の囲いと札で、実在の会社ではないと分かるようにする */}
+        {/* 掲載イメージ（3枚）。紹介パートナーが見る一覧と同じカード。KUZEN・CloudCut は掲載の了承を得た会社、3枚目は架空。紹介料の率と額は見本 */}
         <section id="cases">
           <div className="in">
             <div className="rf-sh">
               <h2>紹介案件の掲載イメージ</h2>
             </div>
             <div className="rf-dummy">
-              <p className="rf-dummy-t"><b>見本（ダミー）</b>実在の会社・条件ではありません</p>
-              <ul className="rf-scs">
-                {SAMPLES.map((s) => <SampleCard key={s.co} s={s} />)}
-              </ul>
-              <p className="rf-dummy-n">画面は開発中のイメージです。社名・内容・金額はすべて見本で、実績ではありません</p>
+              <p className="rf-dummy-t"><b>見本</b>紹介料の率・金額は見本です</p>
+              <CaseCards />
+              <p className="rf-dummy-n">画面は開発中のイメージです。紹介料の率・平均還元額は見本で、実績ではありません。3枚目の会社は架空です</p>
             </div>
           </div>
         </section>
