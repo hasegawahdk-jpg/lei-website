@@ -60,7 +60,6 @@ export default function ReferralPartnerPage() {
                 <Icon name="chk" />
                 <span><i className="ib">契約が続く間、</i><i className="ib"><b>紹介料が毎月続く案件</b>もあります</i></span>
               </p>
-              <p className="rf-won"><Icon name="users" /><span><a href="https://cloudcut.lei-inc.jp/partner" target="_blank" rel="noopener noreferrer">CloudCut の紹介パートナー</a>など、<b>すでに<i className="txt">数十名</i>が事前登録済み</b></span></p>
             </div>
 
             {/* メリットは2つ：紹介するだけ／成約したら契約が続く間ずっと。金額は説明用の見本 */}
