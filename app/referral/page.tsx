@@ -49,7 +49,7 @@ export default function ReferralPage() {
         <div className="rf-hero">
           <div className="in">
             <div>
-              <p className="rf-ey"><span className="rf-launch">2027年1月 公開予定</span>法人向けサービスを提供する会社さまへ</p>
+              <p className="rf-ey"><span className="rf-launch">2027年2月 公開予定</span>法人向けサービスを提供する会社さまへ</p>
               <h1>
                 <span className="pre">紹介パートナーが<em>経営層</em>へとつなぎ<br />
                   <em>成約・LTVベース</em>で費用が発生する</span>
