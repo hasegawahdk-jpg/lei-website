@@ -28,6 +28,7 @@ export const LEI_IMG = {
   ip:      '/images/web-marketing.jpg',
   contact: '/images/ip-creation.jpg',
   care:    '/images/care-dx.jpg',
+  referral:'/images/referral-gate.jpg',
 } as const;
 
 export const LEI_TOOLS: ReadonlyArray<[string, string]> = [
@@ -69,6 +70,7 @@ export type Service = {
 
 const CC = 'https://cloudcut.lei-inc.jp';
 const JP = 'https://jirei-press.jp';
+const RG = 'https://referralgate.jp';
 const LG = '/images/logo/partners';
 const AWS = { name: 'AWS', src: `${LG}/aws.svg` };
 const GCP = { name: 'Google Cloud', src: `${LG}/googlecloud.svg` };
@@ -146,7 +148,32 @@ export const SERVICES: Service[] = [
     featured: true,
   },
   {
-    n: '03', tag: 'Case Study SaaS · β',
+    n: '03', tag: 'Referral Platform · 2027.2',
+    title: '法人サービスの紹介プラットフォーム',
+    img: LEI_IMG.referral,
+    body: '経営層とつながる紹介パートナーと、法人向けサービスの会社を、紹介でつなぐ審査制の場です。紹介パートナーは引き合わせまで、説明と契約は掲載企業が行い、費用と紹介料は成約したときから発生します。2027年2月公開予定。',
+    bullets: [],
+    brand: { name: 'Referral Gate', href: `${RG}/`, logo: '/images/logo/referral-gate-white.svg', tight: true },
+    subs: [
+      {
+        title: '掲載企業向け',
+        lead: '紹介パートナーが貴社のサービスを経営層へつなぎ、決裁する方と最初から商談できます。掲載・紹介・商談は0円で、成約したら紹介料が発生します。',
+        points: ['先行募集中にご応募の企業は、毎月の掲載料金が当面無料', 'CloudCutの取引先など、すでに15社以上が掲載決定'],
+        href: `${RG}/company`,
+        links: [{ label: '掲載を相談する', href: `${RG}/company#contact` }],
+      },
+      {
+        title: '紹介パートナー向け',
+        lead: '知人の経営層へサービスをつなぎ、成約・LTVベースで紹介料を受け取れます。提案・見積・契約は掲載企業が行います。',
+        points: ['やることは、知人を紹介するだけ', '契約が続く間、紹介料が毎月続く案件もあります'],
+        href: `${RG}/partner`,
+        links: [{ label: '紹介パートナー登録を申請する', href: `${RG}/partner#contact` }],
+      },
+    ],
+    featured: true,
+  },
+  {
+    n: '04', tag: 'Case Study SaaS · β',
     title: '取材レス導入事例制作SaaS',
     img: LEI_IMG.web,
     body: 'お客様はアンケートに箇条書きで答えるだけ。AIが質問設計から記事の下書きまでを行い、ご本人の承認を経て、貴社ドメインの事例ページに公開します。',
@@ -175,7 +202,7 @@ export const SERVICES: Service[] = [
     featured: true,
   },
   {
-    n: '04', tag: 'AI Implementation',
+    n: '05', tag: 'AI Implementation',
     title: 'AI実装支援',
     img: LEI_IMG.ip,
     body: '業務プロセスの自律化（Agentic AI）に向けた戦略策定から、生成AIを軸にした集客・マーケティングの実行までを伴走。最先端のAIを自ら事業に実装してきた知見で、最小限のパワーで最大限の成果につなげます。',
@@ -195,7 +222,7 @@ export const SERVICES: Service[] = [
     featured: true,
   },
   {
-    n: '05', tag: 'Care DX',
+    n: '06', tag: 'Care DX',
     title: '介護DX支援',
     img: LEI_IMG.care,
     body: '介護現場における課題を、人間版ドラレコとして、世界初の遠隔ウェアラブルカメラ支援サービスとして、現場スタッフと管理者をリアルタイムで繋ぎ、迅速かつ的確な指導を可能にします。',
@@ -209,7 +236,7 @@ export const SERVICES: Service[] = [
   },
   // TODO: IP創出支援を一時非表示中。復活時はコメントアウト解除（画像 LEI_IMG.ip は現在 04 で使用）
   // {
-  //   n: '06', tag: 'IP Creation',
+  //   n: '07', tag: 'IP Creation',
   //   title: 'IP創出支援',
   //   img: LEI_IMG.ip,
   //   body: 'AIアルゴリズムを駆使し、新たな知的財産を創出。ニーズに合わせたキャラクター設計から具現化まで、デジタル資産の価値を最大化する戦略を提供します。',

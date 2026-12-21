@@ -269,8 +269,8 @@ export function About({ device, variant }: { device: Device; variant: Variant })
     ['設立', '2022年'],
     ['従業員数', '10名（業務委託含む）'],
     ['住所', '東京都渋谷区神宮前六丁目23番4号'],
-    ['事業', 'クラウドコスト削減 / AIソリューション最適化 / 取材レス導入事例制作SaaS / AI実装支援 / 介護DX支援'],
-    ['自社サービス', 'CloudCut（クラウド・AIコスト最適化） / Jirei-Press（導入事例制作SaaS）'],
+    ['事業', 'クラウドコスト削減 / AIソリューション最適化 / 法人サービスの紹介プラットフォーム / 取材レス導入事例制作SaaS / AI実装支援 / 介護DX支援'],
+    ['自社サービス', 'CloudCut（クラウド・AIコスト最適化） / Referral Gate（法人サービスの紹介プラットフォーム） / Jirei-Press（導入事例制作SaaS）'],
   ];
 
   return (
@@ -525,6 +525,7 @@ export function Contact({ device, variant }: { device: Device; variant: Variant 
               <select name="topic" required style={inputStyle} defaultValue="">
                 <option value="" disabled>内容を選択してください</option>
                 <option>CloudCut（クラウド・AIコスト最適化）について</option>
+                <option>Referral Gate（紹介プラットフォーム）について</option>
                 <option>Jirei-Press（導入事例制作）について</option>
                 <option>AIコンサルティングについて</option>
                 <option>WEBマーケティング支援について</option>
