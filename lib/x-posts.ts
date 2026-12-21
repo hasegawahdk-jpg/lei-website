@@ -1,34 +1,6 @@
 // 各サービスの X 投稿をトップページに載せる（SERVICE のあとの「FROM X」欄）
-// 投稿は手で選んで固定する。入れ替えるときは id を差し替えるだけでよい
-// 本文・画像は X の埋め込み用の公開エンドポイントから取得し、1日ごとに更新する
-
-export type XAccount = {
-  service: string;
-  handle: string;
-  site: string;
-  ids: string[];
-};
-
-export const X_ACCOUNTS: XAccount[] = [
-  {
-    service: 'CloudCut',
-    handle: 'cloudcut_',
-    site: 'https://cloudcut.lei-inc.jp/',
-    ids: ['2054359255940321432', '2115058629590020373'],
-  },
-  {
-    service: 'Jirei-Press',
-    handle: 'jireipress_naka',
-    site: 'https://jirei-press.jp/',
-    ids: ['2119626146199269582', '2119648701769478339'],
-  },
-  {
-    service: 'CARE CAME',
-    handle: 'caretech_dx',
-    site: 'https://carecame.com/',
-    ids: ['2054362304280686673', '2115771941067923712'],
-  },
-];
+// X の埋め込み用エンドポイントが取得できなくなったため（2026-12 に 403）、本文と画像はサイトの中に保存して表示する。
+// 投稿を入れ替えるときは、本文・日付・画像（public/images/x/<id>.jpg）をまとめて差し替える
 
 export type XPost = {
   id: string;
@@ -38,44 +10,75 @@ export type XPost = {
   image?: { src: string; width: number; height: number };
 };
 
-export type XColumn = XAccount & { posts: XPost[] };
+export type XColumn = {
+  service: string;
+  handle: string;
+  site: string;
+  posts: XPost[];
+};
 
-// react-tweet などと同じ、埋め込み用エンドポイントのトークン計算
-const tokenFor = (id: string) =>
-  ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
-
-async function fetchPost(handle: string, id: string): Promise<XPost> {
-  const url = `https://x.com/${handle}/status/${id}`;
-  try {
-    const res = await fetch(
-      `https://cdn.syndication.twimg.com/tweet-result?id=${id}&token=${tokenFor(id)}&lang=ja`,
-      { next: { revalidate: 86400 } },
-    );
-    if (!res.ok) throw new Error(String(res.status));
-    const j = await res.json();
-    const m = j.mediaDetails?.find((d: { type: string }) => d.type === 'photo');
-    return {
-      id,
-      url,
-      // 末尾の t.co リンクは画面では意味がないので外す
-      text: String(j.text ?? '').replace(/\s*https:\/\/t\.co\/\S+/g, '').trim(),
-      date: j.created_at ? new Date(j.created_at).toISOString().slice(0, 10) : '',
-      image: m
-        ? { src: m.media_url_https, width: m.original_info?.width ?? 1200, height: m.original_info?.height ?? 675 }
-        : undefined,
-    };
-  } catch (err) {
-    // 取得できないときも「X で見る」だけのカードとして出す
-    console.error('[x-posts]', id, err);
-    return { id, url, text: '', date: '' };
-  }
-}
-
-export async function getXColumns(): Promise<XColumn[]> {
-  return Promise.all(
-    X_ACCOUNTS.map(async (a) => ({
-      ...a,
-      posts: await Promise.all(a.ids.map((id) => fetchPost(a.handle, id))),
-    })),
-  );
-}
+export const X_COLUMNS: XColumn[] = [
+  {
+    service: 'CloudCut',
+    handle: 'cloudcut_',
+    site: 'https://cloudcut.lei-inc.jp/',
+    posts: [
+      {
+        id: '2054359255940321432',
+        url: 'https://x.com/cloudcut_/status/2054359255940321432',
+        date: '2026-05-13',
+        image: { src: '/images/x/2054359255940321432.jpg', width: 2048, height: 2048 },
+        text: "@cloudcut_ です。クラウドコスト削減の最新情報を毎日発信。\n\n①料金改定・最新動向（AWS/GCP/Azure）\n②コスト削減事例（FinOps・実装パターン）\n③組織・仕組み（タグ戦略・予算管理）\n\nCTO・FinOpsエンジニア向け。20%削減を狙う情報をお届け。\n\n▶ http://cloudcut.lei-inc.jp",
+      },
+      {
+        id: '2115058629590020373',
+        url: 'https://x.com/cloudcut_/status/2115058629590020373',
+        date: '2026-10-27',
+        image: { src: '/images/x/2115058629590020373.jpg', width: 2048, height: 2023 },
+        text: "チャットAIの請求が利用回数の割に増えていませんか。APIは毎回、過去のやり取り全体を入力として処理します。会話が長いほど1ターンの入力トークンが増え、費用も上がります。履歴は要約して渡す、古いターンは切る、ターン数に上限を置く、で入力側を抑えます。\n\n#クラウドコスト削減 #AI活用",
+      },
+    ],
+  },
+  {
+    service: 'Jirei-Press',
+    handle: 'jireipress_naka',
+    site: 'https://jirei-press.jp/',
+    posts: [
+      {
+        id: '2119626146199269582',
+        url: 'https://x.com/jireipress_naka/status/2119626146199269582',
+        date: '2026-11-09',
+        image: { src: '/images/x/2119626146199269582.jpg', width: 1200, height: 675 },
+        text: "【Jirei-Press〜機能紹介〜】\n取材の日程を取る代わりに、AIが会社ごとに質問を作ります。\nご本人は答えるだけ。目安は5〜8分です。",
+      },
+      {
+        id: '2119648701769478339',
+        url: 'https://x.com/jireipress_naka/status/2119648701769478339',
+        date: '2026-11-09',
+        image: { src: '/images/x/2119648701769478339.jpg', width: 1200, height: 675 },
+        text: "【Jirei-Press〜マッチング企業紹介〜】\nアプリ広告用のAIクリエイティブ制作ツールの会社が、お試し利用と事例掲載協力先の会社を探しています。\n対象：アプリ広告を出している会社\n特徴：AIで簡単生成\n特典：1か月無償（事例掲載協力が条件）\n▶ https://jirei-press.jp/matching/list/?utm_source=x&utm_medium=post",
+      },
+    ],
+  },
+  {
+    service: 'CARE CAME',
+    handle: 'caretech_dx',
+    site: 'https://carecame.com/',
+    posts: [
+      {
+        id: '2054362304280686673',
+        url: 'https://x.com/caretech_dx/status/2054362304280686673',
+        date: '2026-05-13',
+        image: { src: '/images/x/2054362304280686673.jpg', width: 2048, height: 2048 },
+        text: "@caretech_dx です。介護DXの最新情報を毎日お届け。\n\n①業務効率化・人材不足対策（記録自動化・シフト最適化）\n②制度改定・補助金（介護報酬改定・LIFE）\n③AI・ロボット活用（生成AI議事録・見守り）\n\n施設経営者・施設長向け、現場に効くDX情報を発信中。",
+      },
+      {
+        id: '2115047154355958095',
+        url: 'https://x.com/caretech_dx/status/2115047154355958095',
+        date: '2026-10-27',
+        image: { src: '/images/x/2115047154355958095.jpg', width: 2048, height: 2023 },
+        text: "褥瘡や食事量の記録に写真を使い始めると、最初に揉めるのは撮り方です。①同じ部位は同じ角度・距離で、大きさの目安になる物を一緒に写す ②他の利用者や名札が映り込まないようにする ③見本の写真を1枚決めて共有する。先に3つを決めてから配ります。\n\n#介護DX #介護記録",
+      },
+    ],
+  },
+];
