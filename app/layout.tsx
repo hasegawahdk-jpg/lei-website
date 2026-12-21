@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 const TITLE = '株式会社LEI | AIファーストの事業で、ビジネスを最適化する。';
-const DESCRIPTION = '最先端のAI活用により、ビジネスの最適化を。CloudCut（クラウド・AIコスト最適化） / Referral Gate（法人サービスの紹介） / Jirei-Press（導入事例制作） / AI実装支援 / 介護DX支援。';
+const DESCRIPTION = '最先端のAI活用により、ビジネスの最適化を。CloudCut（クラウド・AIコスト最適化） / Referral Gate（法人向けサービスの紹介） / Jirei-Press（導入事例制作） / AI実装支援 / 介護DX支援。';
 
 // OGP 画像・アイコンは app/opengraph-image.png・icon.png・apple-icon.png を Next.js が自動で読み込む
 export const metadata: Metadata = {
