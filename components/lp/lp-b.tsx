@@ -204,7 +204,7 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
               }}>{upperAscii(s.tag)}</span>
             </Reveal>
             <Reveal delay={120} as="h3" className="lp-jp" style={{
-              fontSize: isSP ? 24 : 40, fontWeight: 800, lineHeight: 1.35, margin: 0,
+              fontSize: isSP ? 24 : 40, fontWeight: 800, lineHeight: 1.35, margin: 0, whiteSpace: 'pre-line',
             }}>{s.title}</Reveal>
             <Typewriter
               as="p"
@@ -370,7 +370,7 @@ function ServiceRowB({ s, device, idx }: { s: Service; device: Device; idx: numb
           }}>{upperAscii(s.tag)}</span>
         </Reveal>
         <Reveal delay={120} as="h3" className="lp-jp"
-          style={{ fontSize: isSP ? 22 : 32, fontWeight: 800, lineHeight: 1.4, margin: 0 }}>
+          style={{ fontSize: isSP ? 22 : 32, fontWeight: 800, lineHeight: 1.4, margin: 0, whiteSpace: 'pre-line' }}>
           {s.title}
         </Reveal>
         <Typewriter
